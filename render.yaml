@@ -1,0 +1,44 @@
+# Render Blueprint (무료 티어). Render 대시보드 → New → Blueprint → 이 저장소 선택.
+# 무료 Web Service 는 15분 무트래픽이면 잠들고, 첫 요청에 ~30초쯤 깨어난다(디스크는 재배포 후 초기화됨).
+services:
+  - type: web
+    name: whale-radar-pwa
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RADAR_TTL_SEC
+        value: "60"
+      - key: LEADERBOARD_TTL_SEC
+        value: "3600"
+      - key: WHALE_LIMIT
+        value: "15"
+      - key: CANDIDATES_PER_LABEL
+        value: "30"
+      # 고래 체결(userFills) 시각·스타일 캐시/레이트리밋 보호
+      - key: WHALE_FILLS_TTL_SEC
+        value: "300"
+      - key: WHALE_FILLS_MIN_GAP_SEC
+        value: "0.15"
+      - key: WHALE_FILLS_COOLDOWN_SEC
+        value: "60"
+      - key: WHALE_FILLS_WORKERS
+        value: "3"
+      - key: WHALE_STATE_TTL_SEC
+        value: "10800"
+      - key: APP_VERSION
+        value: "1.1.0"
+      - key: BRIEFING_AUTO_BUILD
+        value: "1"
+      # 선택: 아래 키를 넣으면 아침 브리핑 문장 요약을 AI 로 다듬는다(없어도 규칙 기반 요약으로 동작)
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash

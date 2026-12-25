@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="Hyperliquid 고래 실포지션과 OKX 수급 지표, 그리고 매일 아침 코인 브리핑을 한 화면에서. 공개 데이터 기반 참고 지표입니다.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="고래 레이더">
+<title>고래 레이더 + 아침 브리핑</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="grow">
+        <h1 id="appTitle">🐋 고래 레이더</h1>
+        <div class="topbar-sub" id="asOf">불러오는 중…</div>
+      </div>
+      <button id="refreshBtn" class="btn key" type="button">새로고침</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab active" id="tabBtnRadar" data-tab="radar" role="tab" aria-selected="true" type="button">🐋 고래 레이더</button>
+      <button class="tab" id="tabBtnBriefing" data-tab="briefing" role="tab" aria-selected="false" type="button">☀️ 아침 브리핑</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="disclaimer" role="note">공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다. 과거 통계는 미래를 보장하지 않습니다.</div>
+  <div id="offlineBar" class="offline-bar" hidden></div>
+
+  <!-- ───────────── 탭 1: 고래 레이더 ───────────── -->
+  <main id="panelRadar" role="tabpanel" aria-labelledby="tabBtnRadar">
+    <section class="card" aria-label="수급 우위와 과거 통계 참고">
+      <div class="card-head">
+        <h2>지금 수급 우위 · 과거 통계 참고</h2>
+        <span class="caption">1H 완료봉·현재 포지션 기준 · 50% = 반반</span>
+      </div>
+      <div class="chips-row">
+        <span class="caption">과거 정확도 기준 기간</span>
+        <div class="chips" id="horizonChips" role="group" aria-label="과거 정확도 기준 기간"></div>
+      </div>
+      <div id="bannerGrid" class="banner-grid">
+        <div class="empty skeleton">불러오는 중…</div>
+      </div>
+      <p class="note">
+        <b>과거 정확도</b>는 지금 판정에 반영된 검증 신호가 과거 유사 상황에서 판정 방향대로 움직인 비율(신호 비중·표본 신뢰도 가중 평균)입니다.
+        <b>고래 순포지션</b>은 2026-12-22부터 실측 누적 중이라 표본이 적을 때는 신뢰도를 낮게 반영합니다. 기간을 <b>1h</b>로 고르면 정확도 아래에
+        <b>수익 시 다음 3시간 내 최고·마감 평균</b>을, <b>4h</b>로 고르면 <b>다음 12시간</b> 기준을 보여 줍니다.
+      </p>
+    </section>
+
+    <section class="card" id="okxSection" aria-label="OKX 수급 지표">
+      <div class="card-head">
+        <h2>OKX 수급 지표 <span id="okxTitle" class="muted"></span></h2>
+        <span class="caption" id="okxBasis"></span>
+      </div>
+      <div class="chips-row">
+        <div class="chips" id="coinChips" role="group" aria-label="코인 선택"></div>
+        <div class="chips" id="tfChips" role="group" aria-label="타임프레임"></div>
+      </div>
+      <div id="okxGrid" class="okx-grid"></div>
+      <p class="note">
+        기준: 마지막 <b>완료</b> 봉(진행 중인 봉 제외). OKX는 4H 롱/숏 계정비·테이커를 직접 주지 않아
+        1H 완료봉 4개를 묶어 자체 집계합니다(OI 4H는 OKX 원지표). 카드의 <b>정확도</b> 태그는 위에서 고른
+        평가 기간(<span id="okxHNote">24h</span>)의 BTC+ETH 합산 실측치입니다. <b>OI 카드</b>의 <b>롱 우세·숏 우세·롱/숏 중립</b> 배지는
+        같은 기간 <b>OI 변화율 + 같은 봉 가격 변화율</b>(1H·4H 완료봉) 조합으로 추정한 방향이며, <b>OI 자체는 롱·숏 합산 잔고</b>입니다.
+      </p>
+    </section>
+
+    <section class="card" id="whaleSection" aria-label="Hyperliquid 상위 고래 실포지션">
+      <div class="card-head">
+        <h2>Hyperliquid 상위 고래 실포지션 <span id="whaleCount" class="muted"></span></h2>
+        <span class="caption">공개 리더보드 상위 계좌 · 1시간 캐시</span>
+      </div>
+      <div id="whaleAgg" class="agg-grid"></div>
+      <div id="whaleToolbar" class="w-toolbar">
+        <div class="w-vtabs" role="tablist" aria-label="고래 보기 방식">
+          <button type="button" class="w-vtab active" data-wview="whale" role="tab" aria-selected="true">고래별</button>
+          <button type="button" class="w-vtab" data-wview="recent" role="tab" aria-selected="false">최신 변화순 (코인별)</button>
+        </div>
+        <span id="whaleFeedMeta" class="caption"></span>
+      </div>
+      <div id="whaleCoins" class="w-coins" style="display:none"></div>
+      <div id="whaleList" class="whale-list"></div>
+      <p class="note">
+        계좌자산·포지션·청산가·미실현손익은 Hyperliquid clearinghouseState 실시간 스냅샷입니다.
+        포지션 배지의 <b>신규·추가·일부청산·반전</b>과 <b>방금 전 / N분 전</b> 시각은 Hyperliquid 공개 체결(userFills, 최근 2,000건)과
+        직전 스냅샷 비교로 추정하며, 1시간 이내는 주황색으로 강조합니다. <b>초단타·단타·스윙·장기보유</b> 배지는
+        추가 API 없이 24h 거래량 회전율과 체결 기간·공백으로 분류한 참고값입니다. 청산가는 교차증거금 계좌에서 계좌 전체 기준으로 계산될 수 있습니다.
+      </p>
+    </section>
+
+    <section class="card" id="hitSection" aria-label="신호별 과거 적중률">
+      <div class="card-head">
+        <h2>📊 신호별 과거 적중률</h2>
+        <span class="caption" id="hitTitle"></span>
+      </div>
+      <div class="chips-row">
+        <div class="chips" id="hitHorizonChips" role="group" aria-label="청산 기간"></div>
+        <div class="chips" id="hitCoinChips" role="group" aria-label="적중률 보기 범위"></div>
+      </div>
+      <p class="hbar-legend">
+        막대의 <b>세로 점선 = 50%</b>(동전던지기 반반)입니다. 오른쪽(🟢)일수록 판정 방향이 맞은 비율이 높고,
+        왼쪽(🔴)은 반대로 움직인 <b>역지표</b>입니다. 색 규칙: <b>70%↑ 초록 · 55~69% 주황 · 46~54% 반반(회색) ·
+        45%↓ 빨강(역지표 주의) · 미검증 회색</b>. 표본 10번 미만은 ⚠ 표본 적음입니다.
+      </p>
+      <div id="hitList" class="hit-list"></div>
+      <p class="note" id="hitNotes"></p>
+    </section>
+  </main>
+
+  <!-- ───────────── 탭 2: 아침 브리핑 ───────────── -->
+  <main id="panelBriefing" role="tabpanel" aria-labelledby="tabBtnBriefing" hidden>
+    <section class="card" aria-label="오늘의 요약">
+      <div class="card-head">
+        <h2>☀️ 오늘 아침 요약</h2>
+        <span class="caption" id="briefTime"></span>
+      </div>
+      <ul id="briefSummary" class="summary-list"><li class="skeleton">불러오는 중…</li></ul>
+      <div id="briefAi" class="ai-box" hidden></div>
+    </section>
+
+    <section class="card" aria-label="BTC·ETH 시세와 김프">
+      <div class="card-head">
+        <h2>BTC · ETH 시세와 김프</h2>
+        <span class="caption" id="briefFx"></span>
+      </div>
+      <div id="briefCoins" class="brief-coins"></div>
+      <div id="briefStats" class="brief-grid"></div>
+      <p class="note">
+        김프(김치 프리미엄) = 업비트 원화 시세 ÷ (해외 USD 시세 × USD/KRW 환율) − 1. 환전·수수료·출금 제약을 반영하지 않은 단순 비교입니다.
+      </p>
+    </section>
+
+    <section class="card" aria-label="주요 일정">
+      <div class="card-head">
+        <h2>📅 주요 일정 <span class="caption">(미국 지표, 앞으로 약 40시간)</span></h2>
+      </div>
+      <div id="briefCalendar" class="list-rows"></div>
+    </section>
+
+    <section class="card" aria-label="헤드라인">
+      <div class="card-head">
+        <h2>📰 코인 헤드라인</h2>
+        <span class="caption">Google News 한국어 · 제목만 표시</span>
+      </div>
+      <div id="briefNews" class="list-rows"></div>
+    </section>
+
+    <section class="card" aria-label="브리핑 안내">
+      <p class="note" style="margin-top:0">
+        이 브리핑은 매일 06:50 KST 무렵 공개 데이터를 모아 자동 생성한 스냅샷입니다. 가격·지표는 생성 시점 기준이며 실시간과 다를 수 있습니다.
+        공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

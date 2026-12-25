@@ -1,0 +1,196 @@
+{
+ "ok": true,
+ "version": "pwa-1",
+ "date_kst": "2026-12-23",
+ "generated_at": "2026-12-22T22:25:34Z",
+ "generated_at_kst": "2026-12-23 07:25 KST",
+ "coins": {
+  "BTC": {
+   "usd": 49239.0,
+   "krw": 65826849.0,
+   "upbit_krw": 66255000.0,
+   "overseas_krw": 65639526.0,
+   "premium_pct": 0.94,
+   "usd_24h_pct": 9.56,
+   "upbit_24h_pct": 8.48,
+   "mark": 49185.0,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2401687307.0,
+   "volume_24h_krw": 135963006954.1077
+  },
+  "ETH": {
+   "usd": 1569.7,
+   "krw": 2098501.0,
+   "upbit_krw": 2130000.0,
+   "overseas_krw": 2092536.0,
+   "premium_pct": 1.79,
+   "usd_24h_pct": 5.92,
+   "upbit_24h_pct": 5.65,
+   "mark": 1579.0,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 1150471706.0,
+   "volume_24h_krw": 83147939039.4218
+  }
+ },
+ "fx": {
+  "usd_krw": 1333.08,
+  "source": "open.er-api.com",
+  "updated_at": "Tue, 22 Dec 2026 00:02:31 +0000"
+ },
+ "fear_greed": {
+  "value": 12,
+  "label": "극단적 공포",
+  "label_en": "Extreme Fear",
+  "prev_value": 14,
+  "timestamp": "1797897600",
+  "source": "alternative.me"
+ },
+ "liquidations": {
+  "source": "OKX 선물 청산 주문(공개, 최근 표본)",
+  "count": 1000,
+  "window_minutes": 34.1,
+  "long_usd": 199899.0,
+  "short_usd": 18638565.0,
+  "total_usd": 18838464.0,
+  "coins": {
+   "BTC": {
+    "long_usd": 197489.0,
+    "short_usd": 9969696.0,
+    "total_usd": 10167185.0,
+    "count": 500
+   },
+   "ETH": {
+    "long_usd": 2409.0,
+    "short_usd": 8668869.0,
+    "total_usd": 8671278.0,
+    "count": 500
+   }
+  },
+  "note": "OKX 공개 API는 최근 체결 청산 주문만 페이지 단위로 제공해 24시간 전체 합계가 아닌 최근 표본 합계입니다."
+ },
+ "hl": {
+  "BTC": {
+   "mark": 49185.0,
+   "change_24h_pct": 9.36,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2401687307.0,
+   "day_ntl_vlm": 3909874511.0
+  },
+  "ETH": {
+   "mark": 1579.0,
+   "change_24h_pct": 6.39,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 1150471706.0,
+   "day_ntl_vlm": 849997942.0
+  }
+ },
+ "calendar": [
+  {
+   "time_kst": "12/23 22:30",
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Core PCE Price Index m/m",
+   "impact": "High",
+   "impact_ko": "높음",
+   "forecast": "0.2%",
+   "previous": "0.3%"
+  },
+  {
+   "time_kst": "12/23 22:30",
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Final GDP q/q",
+   "impact": "High",
+   "impact_ko": "높음",
+   "forecast": "4.3%",
+   "previous": "4.3%"
+  },
+  {
+   "time_kst": "12/23 22:30",
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Final GDP Price Index q/q",
+   "impact": "Medium",
+   "impact_ko": "보통",
+   "forecast": "1.9%",
+   "previous": "1.9%"
+  }
+ ],
+ "headlines": [
+  {
+   "title": "블록체인 인프라 다시 주목…후오비 투자 코인 강세에 국내 증시 '촉각'",
+   "source": "핀포인트뉴스",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE93UVlUdVBrSktLVUF5UG92VnpnM1A5MTh3dGtmSml0SHA4VHd1TkhWQ0ZWQm1JWXFqQlBGZ0hzcm5GSUZJZWJaY2JKcHhudTV3NVNrczNZM1Y5TDFrampvZnZJQjFOU2JSdTZyR2hJZXQ2dDDSAXdBVV95cUxQV3kwX1FrMnJDaWhhdWxLRFo5SWRGeWxObDQ5c3lmNmowZ0pUQll5cDhveHpqZHlqdGUxVy1HOXhRSl9xX2NnWm8zSFBKSGpxbFU4UzNkS1JHTk1EbHBTdlVqakVDaEFCV2ZncmRzSllSRVNsTjRXcw?oc=5",
+   "ts": 1797977997,
+   "time_kst": "12/23 07:19",
+   "query": "이더리움"
+  },
+  {
+   "title": "비트코인·이더리움 동반 '룰루랄라'…미국 유명 VC 투자 코인도 '들썩'",
+   "source": "핀포인트뉴스",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCd2xpZVdqWElEQnc1My1DTThUMEVEUGhudjQ4VjZodU9NeDRjTnE0UzI3NzU2Nl9kRzc2Qkk2TkQxV0tieGh1S3lraWFpdVdyWGdBb1pENzE4cXoyMFJkR2UycHc4RzlseGVwN1lBMFdLWmvSAXdBVV95cUxPWUlvYVNEcUJiczZhalBjaFhremQ1clRnY0FSc19xbG5IcVlYMkZURGxSNF8wNnRBeFF4WTFfRWRaaVdmcGtxN08tZU5HY3EzOVc3Ujh0bzQxZWdMXzBQRjdGaVBGOUU2dWVTOWR1eVpvNVhDa2YyMA?oc=5",
+   "ts": 1797977834,
+   "time_kst": "12/23 07:17",
+   "query": "이더리움"
+  },
+  {
+   "title": "비트코인, 4만8000달러 돌파… 24시간 새 7% 급등",
+   "source": "블록미디어",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9rZGVweldFRzMtQjMtajh5M3dHTnR4SnVNVDJpUmxqQVVwWlZXNVlTaGxlOWpKSnhQMGtaeXNvbmxpRllIRGhtb1RKWUF4OE9UeW80NjUyNE8?oc=5",
+   "ts": 1797976595,
+   "time_kst": "12/23 06:56",
+   "query": "비트코인"
+  },
+  {
+   "title": "[속보] 비트코인 4만7천달러대 회복…주요 5종 일제히 상승, 도지코인 24시간 7.6%↑",
+   "source": "CBC뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GWVJHQ3BpQXVXN3dSaEpjVlNMWFI5ZV9UdzMwZUM0Nm8yeEdyRUNKS2VEZFNVc0ZVd2lEZUpHVUlkZ0pMMDdQTTl3VldtREZkMEo1YmQ1c2hmSi1tNG1uRG9WR0JzaDlT?oc=5",
+   "ts": 1797976564,
+   "time_kst": "12/23 06:56",
+   "query": "비트코인"
+  },
+  {
+   "title": "AI에 무너진 비트코인 투자 공식…역대 최장 크립토 겨울 닥치나",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9mUE14UXVMODhyb3kwOEZ2X0FrU3F0ZE40RnI1Mk5GRnF6MEhWYXdOVVo3ak9NYXZxUV9JeFlJanRzVGF4UVBGNU93?oc=5",
+   "ts": 1797976380,
+   "time_kst": "12/23 06:53",
+   "query": "비트코인"
+  },
+  {
+   "title": "비트코인, 4만8000달러선 회복…앤트로픽 양자내성 연구 공개에 급등",
+   "source": "블루밍비트",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04OE5MLUs4SFduWmxQNVhzS3h3YnJPSnhMd2ctUUV0U3U2SzFlRVhjbW0zLVZnVHl1UG1ZRTBKdHRRRzQ3bVdCeVZ2V0ZkRzM3?oc=5",
+   "ts": 1797976370,
+   "time_kst": "12/23 06:52",
+   "query": "비트코인"
+  }
+ ],
+ "errors": [],
+ "sources": [
+  "CoinGecko simple/price",
+  "Upbit ticker",
+  "open.er-api.com (USD/KRW)",
+  "alternative.me Fear & Greed",
+  "Hyperliquid metaAndAssetCtxs",
+  "OKX public liquidation-orders",
+  "ForexFactory this-week calendar",
+  "Google News RSS (ko)"
+ ],
+ "disclaimer": "공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.",
+ "summary_bullets": [
+  "BTC $49,239 (+9.56%, 24h) · ETH $1,570 (+5.92%, 24h)",
+  "김프 BTC +0.94%, ETH +1.79% — 국내 가격이 해외보다 높은 김치 프리미엄 구간",
+  "공포·탐욕 지수 12 · 극단적 공포 (전일 14)",
+  "하이퍼리퀴드 펀딩비 BTC +0.00125%/h · ETH +0.00125%/h",
+  "OKX 최근 청산 1000건(약 34분) $18.8M — 롱 $200K / 숏 $18.6M (숏 청산 우세)",
+  "주요 일정: 12/23 22:30 Core PCE Price Index m/m (높음) / 12/23 22:30 Final GDP q/q (높음) / 12/23 22:30 Final GDP Price Index q/q (보통)",
+  "헤드라인: 블록체인 인프라 다시 주목…후오비 투자 코인 강세에 국내 증시 '촉각' · 비트코인·이더리움 동반 '룰루랄라'…미국 유명 VC 투자 코인도 '들썩'"
+ ],
+ "ai_summary": null,
+ "ai_model": null
+}

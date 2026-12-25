@@ -1,0 +1,61 @@
+name: Daily hit-rates refresh
+
+# 매일 06:20 KST (UTC 전날 21:20) 에 신호별 과거 적중률을 다시 계산해 backend/data/hit_rates.json 을 커밋한다.
+# - 계산 규칙·캐시: scripts/update_hit_rates.py (미니앱 고래 레이더 적중률 갱신과 같은 규칙)
+# - 첫 실행 씨앗: scripts/hit_rates_cache_seed/ (OKX 롱/숏·테이커는 30일만 제공 → 누적 캐시로 기간 연장)
+# - 누적 캐시는 actions/cache 로 이어 간다(저장소에는 커밋하지 않음).
+# - 커밋이 push 되면 Render(autoDeploy: true)가 자동으로 새 버전을 배포한다.
+on:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-hit-rates
+  cancel-in-progress: false
+
+jobs:
+  hit-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore hit-rate history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: scripts/hit_rates_cache
+          key: hit-rates-cache-${{ github.run_id }}
+          restore-keys: |
+            hit-rates-cache-
+
+      - name: Update hit_rates.json
+        run: python3 scripts/update_hit_rates.py
+
+      - name: Save hit-rate history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scripts/hit_rates_cache
+          key: hit-rates-cache-${{ github.run_id }}
+
+      - name: Commit hit_rates.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/hit_rates.json
+          if git diff --cached --quiet; then
+            echo "No hit-rate changes to commit."
+          else
+            git commit -m "chore(hit-rates): $(TZ=Asia/Seoul date +%F) daily refresh"
+            git push
+          fi

@@ -1,0 +1,24 @@
+# 비밀값
+.env
+.env.local
+.env.*.local
+
+# 런타임 캐시 (radar_snapshot.json, leaderboard_candidates.json 등)
+backend/data/cache/
+scripts/hit_rates_cache/
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 편집기 / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 로컬 로그
+*.log

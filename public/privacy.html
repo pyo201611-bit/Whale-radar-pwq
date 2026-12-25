@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f1115">
+<title>개인정보 처리방침 · 고래 포지션 레이더 + 아침 브리핑</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 18px 16px 48px; }
+  .doc h1 { font-size: 22px; margin: 6px 0 2px; }
+  .doc h2 { font-size: 16px; margin: 24px 0 6px; }
+  .doc p, .doc li { font-size: 14px; line-height: 1.65; color: var(--text); }
+  .doc .meta { font-size: 12.5px; color: var(--quiet); }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  .doc th, .doc td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .doc th { background: var(--fill); }
+  .doc a { color: var(--accent); }
+  .doc .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px 14px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="disclaimer">공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.</div>
+  <h1>개인정보 처리방침</h1>
+  <p class="meta">앱 이름: 고래 포지션 레이더 + 코인 아침 브리핑 (PWA / Android TWA) · 시행일: 2026-12-23 · 버전 1.0</p>
+
+  <div class="box">
+    <h2>1. 요약</h2>
+    <ul>
+      <li>이 앱은 <b>회원가입·로그인이 없고, 이름·전화번호·이메일·주소·연락처·사진·정확한 위치 등 개인을 식별할 수 있는 정보를 수집하지 않습니다.</b></li>
+      <li>광고, 행동 추적, 분석(애널리틱스) SDK를 사용하지 않습니다.</li>
+      <li>앱이 보여 주는 모든 지표는 공개된 거래소·온체인·뉴스 데이터에서 서버가 계산한 값입니다.</li>
+      <li>결제·인앱 구매가 없으며, 금융 상품 추천이나 투자 자문을 제공하지 않습니다.</li>
+    </ul>
+  </div>
+
+  <h2>2. 처리하는 정보와 목적</h2>
+  <table>
+    <tr><th>구분</th><th>항목</th><th>목적/근거</th></tr>
+    <tr>
+      <td>기기 내 저장 (기기 안에서만)</td>
+      <td>화면 설정값(선택한 코인·기간 등), 앱 셸과 마지막 데이터의 오프라인 캐시(Service Worker Cache Storage)</td>
+      <td>앱 재방문 시 설정 유지 및 오프라인 동작. 외부로 전송되지 않으며 앱/브라우저 데이터 삭제 시 함께 삭제됩니다.</td>
+    </tr>
+    <tr>
+      <td>서버 접속 기록 (호스팅 제공자)</td>
+      <td>IP 주소, 접속 시각, 브라우저 User-Agent, 요청 경로</td>
+      <td>호스팅 서비스의 보안·장애 대응·악용 방지를 위한 최소한의 서버 로그. 별도의 이용자 식별이나 프로파일링에 사용하지 않습니다.</td>
+    </tr>
+    <tr>
+      <td>수집하지 않는 항목</td>
+      <td>이름, 이메일, 전화번호, 주소, 계정 비밀번호, 결제 정보, 연락처, 사진, 정밀 위치, 광고 식별자</td>
+      <td>—</td>
+    </tr>
+  </table>
+
+  <h2>3. 외부 공개 데이터 출처</h2>
+  <p>앱의 서버는 아래 공개 API를 호출해 지표를 계산합니다. 이 과정에서 이용자의 개인정보는 전달되지 않습니다(서버가 출처에 요청하는 값은 코인 종류·기간 같은 공개 파라미터뿐입니다).</p>
+  <ul>
+    <li>Hyperliquid 공개 API (마크가·펀딩비·공개 리더보드 계좌의 포지션)</li>
+    <li>OKX 공개 통계 API (롱/숏 계정비·테이커 매수/매도·미결제약정·청산 주문)</li>
+    <li>Upbit 공개 시세, CoinGecko 공개 시세, exchangerate-api 무료 환율 API</li>
+    <li>alternative.me 공포·탐욕 지수, ForexFactory 주간 경제 일정 피드, Google News RSS</li>
+  </ul>
+  <p>헤드라인을 누르면 외부 뉴스 사이트(Google News 링크)로 이동하며, 이후에는 해당 사이트의 개인정보 처리방침이 적용됩니다.</p>
+
+  <h2>4. 보관·파기</h2>
+  <ul>
+    <li>기기 내 설정·캐시: 이용자가 앱/브라우저 데이터를 지우거나 앱을 삭제하면 즉시 삭제됩니다.</li>
+    <li>서버 접속 로그: 호스팅 제공자의 기본 보관 기간에 따라 짧게 보관 후 자동 삭제됩니다.</li>
+    <li>서버는 이용자 계정이나 개인 데이터를 별도로 보관하지 않습니다.</li>
+  </ul>
+
+  <h2>5. 제3자 제공·국외 이전</h2>
+  <p>수집하는 개인정보가 없으므로 제3자에게 제공하거나 판매하지 않습니다. 서버 호스팅은 Google Cloud/Render/Fly.io 등 클라우드 인프라에서 운영될 수 있으며, 이 경우 서버 접속 로그가 해당 사업자의 데이터센터(국내 또는 미국·싱가포르 등)에 저장될 수 있습니다.</p>
+
+  <h2>6. 아동의 개인정보</h2>
+  <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <p>개인정보를 수집하지 않으므로 열람·정정·삭제를 요청할 대상 정보가 없습니다. 문의는 아래 연락처로 보내 주세요.</p>
+
+  <h2>8. 투자 정보 고지 (면책)</h2>
+  <p>이 앱이 제공하는 시세·수급 지표·과거 적중률·청산·헤드라인 요약은 공개 데이터를 바탕으로 한 <b>참고용 정보</b>이며, 투자 권유·매매 추천·투자 자문이 아닙니다. 과거 통계는 미래 수익을 보장하지 않습니다. 모든 투자 판단과 그 결과는 이용자 본인의 책임입니다.</p>
+
+  <h2>9. 방침 변경</h2>
+  <p>내용이 바뀌면 이 페이지를 통해 공지하며, 시행일을 갱신합니다. 중요한 변경은 앱 안에 표시합니다.</p>
+
+  <h2>10. 문의처</h2>
+  <p>운영자: 앱 개발자(개인) · 이메일: <a href="mailto:pyo201611@gmail.com"><b>pyo201611@gmail.com</b></a></p>
+
+  <p class="meta" style="margin-top:28px"><a href="/">← 앱으로 돌아가기</a></p>
+</div>
+</body>
+</html>

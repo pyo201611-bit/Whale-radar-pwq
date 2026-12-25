@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="고래 레이더">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10182e"/><stop offset="1" stop-color="#0a457a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="379" cy="133" r="102" fill="none" stroke="#5eead4" stroke-opacity=".55" stroke-width="6"/>
+  <circle cx="379" cy="133" r="71" fill="none" stroke="#5eead4" stroke-opacity=".40" stroke-width="5"/>
+  <circle cx="379" cy="133" r="38" fill="none" stroke="#5eead4" stroke-opacity=".28" stroke-width="5"/>
+  <ellipse cx="256" cy="287" rx="143" ry="77" fill="#f4f8ff"/>
+  <polygon points="313,283 334,238 358,278 343,290" fill="#f4f8ff"/>
+  <polygon points="313,296 345,317 332,306" fill="#f4f8ff"/>
+  <ellipse cx="243" cy="299" rx="52" ry="30" fill="#0a3c6e" fill-opacity=".35"/>
+  <circle cx="213" cy="281" r="8" fill="#0c1e3c"/>
+  <circle cx="242" cy="249" r="9" fill="#bad6ff"/>
+  <circle cx="224" cy="234" r="7" fill="#bad6ff"/>
+  <circle cx="260" cy="234" r="7" fill="#bad6ff"/>
+  <path d="M56 380 q32 -16 64 0 t64 0 t64 0 t64 0 t64 0 t64 0" fill="none" stroke="#5eead4" stroke-opacity=".5" stroke-width="7"/>
+</svg>

@@ -1,0 +1,52 @@
+name: Morning briefing snapshot
+
+# 매일 06:50 KST (UTC 전날 21:50) 에 아침 브리핑 스냅샷을 만들어 저장소에 커밋한다.
+# GitHub Actions 의 cron 은 몇 분~수십 분 지연될 수 있다(06:50~07:20 KST 사이 실행).
+# 커밋이 push 되면 Render(autoDeploy: true)가 자동으로 새 버전을 배포하고,
+# 서버는 backend/data/briefing/latest.json 을 그대로 사용한다.
+on:
+  schedule:
+    - cron: "50 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Build briefing JSON
+        env:
+          # 선택: 저장소 Settings → Secrets and variables → Actions 에 등록하면 AI 문장 요약이 켜진다.
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python backend/briefing_job.py --out backend/data/briefing
+
+      - name: Commit snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/briefing
+          if git diff --cached --quiet; then
+            echo "No briefing changes to commit."
+          else
+            git commit -m "chore(briefing): $(TZ=Asia/Seoul date +%F) morning snapshot"
+            git push
+          fi

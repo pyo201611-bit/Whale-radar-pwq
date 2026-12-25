@@ -1,0 +1,26 @@
+{
+  "name": "고래 포지션 레이더 + 코인 아침 브리핑",
+  "short_name": "고래 레이더",
+  "description": "Hyperliquid 고래 실포지션·OKX 수급 지표와 매일 아침 코인 브리핑을 한 화면에서. 공개 데이터 기반 참고 지표이며 투자 권유가 아닙니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "고래 레이더", "short_name": "레이더", "url": "/?tab=radar", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "아침 브리핑", "short_name": "브리핑", "url": "/?tab=briefing", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
