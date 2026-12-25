@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -546,6 +547,8 @@ def build_whales(candidates: list[dict], ctx: dict) -> dict:
                     states[addr] = st
 
     whales = []
+    lq_rows = []
+    lq_wallets = 0
     for c in candidates:
         st = states.get(c["addr"])
         if not st:
@@ -577,6 +580,13 @@ def build_whales(candidates: list[dict], ctx: dict) -> dict:
             continue
         long_u = sum(p["notional"] for p in positions if p["side"] == "long")
         short_u = sum(p["notional"] for p in positions if p["side"] == "short")
+        # 청산맵 원천: 표시용으로 잘라내기 전에 BTC·ETH·SOL 전체 포지션의
+        # 실제 liquidationPx·명목가·방향을 모아 둔다(상위 고래 후보 계좌 전체).
+        for p in positions:
+            if p["coin"] in LQ_COINS and p.get("liq") and p["liq"] > 0 and p["notional"] > 0:
+                lq_rows.append({"c": p["coin"], "s": "L" if p["side"] == "long" else "S",
+                                "liq": float(p["liq"]), "usd": float(p["notional"])})
+        lq_wallets += 1
         focus = [p for p in positions if p["coin"] in COINS]
         rest = sorted([p for p in positions if p["coin"] not in COINS], key=lambda p: -p["notional"])[:8]
         shown = sorted(focus + rest, key=lambda p: -p["notional"])
@@ -595,6 +605,10 @@ def build_whales(candidates: list[dict], ctx: dict) -> dict:
         })
     whales.sort(key=lambda w: -w["total_ntl"])
     whales = whales[:WHALE_LIMIT]
+    try:
+        _write_json(CACHE_DIR / "liqmap_raw.json", {"as_of": int(time.time()), "wallets": lq_wallets, "rows": lq_rows})
+    except Exception:
+        pass
     day_vlm_map = {c["addr"]: fnum(c.get("day_vlm"), 0.0) for c in candidates}
     enrich_stats: dict = {}
     try:
@@ -1031,3 +1045,304 @@ def get_radar_snapshot(ttl: float = 60.0, force: bool = False):
 
 def load_hit_rates():
     return _read_json(DATA_DIR / "hit_rates.json")
+
+
+# ─────────────────────────────── 청산맵 (Liqmap) ───────────────────────────────
+LQ_COINS = ("BTC", "ETH", "SOL")
+LIQMAP_TTL = float(os.environ.get("LIQMAP_TTL_SEC", "120"))     # 초 — 고래 실청산 분포 캐시
+LIQMAP_MARKS_TTL = float(os.environ.get("LIQMAP_MARKS_TTL_SEC", "60"))
+LIQWALL_TTL = float(os.environ.get("LIQWALL_TTL_SEC", "120"))
+LIQWALL_URL = "https://liqwall.com/liquidation-heatmap"
+LQ_MAX_RANGE_PCT = 60.0     # 현재가 ±60% 밖의 청산가는 표시하지 않는다(더 멀면 가장 가까운 1칸만)
+LQ_MAX_BANDS = 6            # 위·아래 각 최대 6개 구간
+LQ_STEPS = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 15.0, 20.0)
+_LQ_LOCK = threading.Lock()
+
+
+def _lq_load(name: str):
+    p = CACHE_DIR / name
+    obj = _read_json(p)
+    if not isinstance(obj, dict):
+        return None, 0.0
+    try:
+        ts = p.stat().st_mtime
+    except Exception:
+        ts = fnum(obj.get("fetched_at"), 0.0)
+    return obj, ts
+
+
+def _lq_fetch_marks():
+    d = hl_info({"type": "metaAndAssetCtxs"}, timeout=8.0)
+    universe = d[0]["universe"]
+    ctxs = d[1]
+    out = {}
+    for i, u in enumerate(universe):
+        name = (u or {}).get("name")
+        if name in LQ_COINS:
+            m = fnum((ctxs[i] or {}).get("markPx"))
+            if m > 0:
+                out[name] = round(m, 6)
+    return out
+
+
+def _lq_get_marks(force=False, fallback=None):
+    cached, ts = _lq_load("liqmap_marks.json")
+    age = time.time() - ts if ts else 1e9
+    if cached and (cached.get("marks") or {}).get("BTC") and not force and age < LIQMAP_MARKS_TTL:
+        return cached["marks"], "cache"
+    try:
+        marks = _lq_fetch_marks()
+        if marks:
+            _write_json(CACHE_DIR / "liqmap_marks.json", {"fetched_at": time.time(), "marks": marks})
+            return marks, "live"
+    except Exception:
+        pass
+    if cached and cached.get("marks"):
+        return cached["marks"], "cache"
+    return (fallback or {}), "snapshot"
+
+
+def _lq_parse_usd(num, suf) -> float:
+    v = fnum(str(num).replace(",", ""))
+    mult = {"K": 1e3, "M": 1e6, "B": 1e9}.get((suf or "").upper(), 1.0)
+    return round(v * mult, 0)
+
+
+def parse_liqwall_html(html_text: str) -> dict:
+    """Liqwall 공개 heatmap HTML 에서 ±5% 롱·숏 총합(BTC·ETH·SOL)과 거래소별(BTC) 표를 뽑는다."""
+    out = {"as_of_text": None, "as_of_utc": None, "now": {}, "exchanges": [], "source_url": LIQWALL_URL}
+    m = re.search(r"As of\s+(\d{1,2}):(\d{2}),\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s+UTC", html_text)
+    if m:
+        try:
+            dt = datetime.strptime(f"{m.group(4)} {m.group(3)} {m.group(5)} {m.group(1)}:{m.group(2)}",
+                                   "%d %B %Y %H:%M").replace(tzinfo=timezone.utc)
+            out["as_of_utc"] = int(dt.timestamp())
+            out["as_of_text"] = m.group(0)
+        except Exception:
+            pass
+    pat_now = re.compile(
+        r"<b>\s*(BTC|ETH|SOL)\s*</b>\s*([\d,\.]+)\s*[·•]\s*long liquidations within 5%\s*:\s*\$\s*([\d\.]+)\s*([KMB]?)\s*[·•]\s*short liquidations within 5%\s*:\s*\$\s*([\d\.]+)\s*([KMB]?)",
+        re.I | re.S)
+    for mm in pat_now.finditer(html_text):
+        out["now"][mm.group(1).upper()] = {
+            "price": fnum(mm.group(2).replace(",", "")),
+            "long_usd": _lq_parse_usd(mm.group(3), mm.group(4)),
+            "short_usd": _lq_parse_usd(mm.group(5), mm.group(6)),
+        }
+    pat_ex = re.compile(
+        r'<td>\s*<a[^>]+href="/liquidation-heatmap/(binance|bybit|okx)"[^>]*>\s*(Binance|Bybit|OKX)\s*</a>\s*</td>\s*<td>\s*\$\s*([\d\.]+)\s*([KMB]?)\s*</td>\s*<td>\s*\$\s*([\d\.]+)\s*([KMB]?)\s*</td>',
+        re.I | re.S)
+    for mm in pat_ex.finditer(html_text):
+        out["exchanges"].append({
+            "key": mm.group(1).lower(), "name": mm.group(2),
+            "long_usd": _lq_parse_usd(mm.group(3), mm.group(4)),
+            "short_usd": _lq_parse_usd(mm.group(5), mm.group(6)),
+        })
+    if not out["now"] and not out["exchanges"]:
+        raise ValueError("liqwall: no data parsed")
+    return out
+
+
+def _lq_http_text(url: str, timeout: float = 6.0) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def _lq_get_liqwall(force=False):
+    """Liqwall ±5% 실측 — 캐시 우선. 파싱 실패·차단·구조 변경 시 예외 없이 마지막 성공 캐시로 폴백."""
+    cached, ts = _lq_load("liqwall_liq.json")
+    age = time.time() - ts if ts else 1e9
+    if cached and cached.get("data") and not force and age < LIQWALL_TTL:
+        return cached["data"], "cache", ts
+    try:
+        data = parse_liqwall_html(_lq_http_text(LIQWALL_URL, 6.0))
+        now = time.time()
+        _write_json(CACHE_DIR / "liqwall_liq.json", {"fetched_at": now, "data": data})
+        return data, "live", now
+    except Exception:
+        if cached and cached.get("data"):
+            return cached["data"], ("cache" if age < LIQWALL_TTL else "stale"), ts
+        return None, "unavailable", None
+
+
+def _lq_step_for(below_dists, above_dists) -> float:
+    """양쪽 모두 최대 LQ_MAX_BANDS 칸 이하로 묶이는 가장 촘촘한 구간 폭(%)"""
+    step = 10.0
+    for s in LQ_STEPS:
+        step = s
+        nb = len({int(abs(d) / s) for d in below_dists})
+        na = len({int(abs(d) / s) for d in above_dists})
+        if max(nb, na) <= LQ_MAX_BANDS:
+            return s
+    return step
+
+
+def build_liqmap_coin(coin: str, mark: float, rows: list) -> dict:
+    """rows: [{s: L|S, liq: 실제 청산가, usd: 명목가}] → 현재가 대비 % 구간별 실제 청산 분포."""
+    mark = fnum(mark)
+    below, above = [], []
+    below_far, above_far = [], []
+    for r in rows or []:
+        liq = fnum(r.get("liq"))
+        usd = fnum(r.get("usd"))
+        if liq <= 0 or usd <= 0 or mark <= 0:
+            continue
+        dist = (liq / mark - 1.0) * 100.0
+        side = r.get("s")
+        if side == "L" and dist < -0.02:
+            (below if dist >= -LQ_MAX_RANGE_PCT else below_far).append((dist, liq, usd))
+        elif side == "S" and dist > 0.02:
+            (above if dist <= LQ_MAX_RANGE_PCT else above_far).append((dist, liq, usd))
+
+    def bucket(lst, step):
+        bands = {}
+        for dist, liq, usd in lst:
+            k = int(abs(dist) / step)
+            b = bands.setdefault(k, {"lo_pct": round(k * step, 2), "hi_pct": round((k + 1) * step, 2),
+                                     "usd": 0.0, "n": 0, "wsum": 0.0})
+            b["usd"] += usd
+            b["n"] += 1
+            b["wsum"] += liq * usd
+        out = []
+        for k in sorted(bands)[:LQ_MAX_BANDS]:
+            b = bands[k]
+            px = b["wsum"] / b["usd"] if b["usd"] else 0.0
+            out.append({"lo_pct": b["lo_pct"], "hi_pct": b["hi_pct"], "price": round(px, 6),
+                        "pct": round((px / mark - 1.0) * 100.0, 2) if mark else None,
+                        "usd": round(b["usd"], 0), "n": b["n"]})
+        return out
+
+    def far_band(lst, step):
+        """±범위 밖에만 있으면 가장 가까운 실제 청산가 한 칸만 표시한다(가짜 값 없음)."""
+        if not lst:
+            return []
+        near = min(abs(d) for d, _, _ in lst)
+        sel = [(d, liq, usd) for d, liq, usd in lst if abs(d) <= near + step]
+        usd = sum(u for _, _, u in sel)
+        wsum = sum(liq * u for _, liq, u in sel)
+        if usd <= 0:
+            return []
+        px = wsum / usd
+        return [{"lo_pct": round(int(near / step) * step, 2), "hi_pct": round(int(near / step) * step + step, 2),
+                 "price": round(px, 6), "pct": round((px / mark - 1.0) * 100.0, 2),
+                 "usd": round(usd, 0), "n": len(sel), "beyond": True}]
+
+    step = _lq_step_for([abs(d) for d, _, _ in below], [d for d, _, _ in above]) if (below or above) else 1.0
+    b_rows = bucket(below, step)
+    a_rows = bucket(above, step)
+    if not b_rows:
+        b_rows = far_band(below_far, step)
+    if not a_rows:
+        a_rows = far_band(above_far, step)
+    top_long = max(b_rows, key=lambda b: b["usd"]) if b_rows else None
+    top_short = max(a_rows, key=lambda b: b["usd"]) if a_rows else None
+    banner = {"kind": "none", "wall": None, "other": None, "ratio": None}
+    if top_long or top_short:
+        if top_long and (not top_short or top_long["usd"] >= top_short["usd"]):
+            wall, other = top_long, top_short
+            banner = {"kind": "long", "wall": wall, "other": other,
+                      "ratio": round(wall["usd"] / other["usd"], 2) if other and other["usd"] > 0 else None}
+        else:
+            wall, other = top_short, top_long
+            banner = {"kind": "short", "wall": wall, "other": other,
+                      "ratio": round(wall["usd"] / other["usd"], 2) if other and other["usd"] > 0 else None}
+    return {
+        "coin": coin,
+        "mark": round(mark, 6),
+        "range_pct": LQ_MAX_RANGE_PCT,
+        "band_step_pct": step,
+        "positions": len(below) + len(above) + sum(b["n"] for b in a_rows + b_rows if b.get("beyond")),
+        "positions_all": len(rows or []),
+        "long_total_usd": round(sum(b["usd"] for b in b_rows), 0),
+        "short_total_usd": round(sum(b["usd"] for b in a_rows), 0),
+        "above": list(reversed(a_rows)),
+        "below": b_rows,
+        "top_short": top_short,
+        "top_long": top_long,
+        "banner": banner,
+    }
+
+
+def get_liqmap(force: bool = False) -> dict:
+    """청산맵 페이로드. 고래 실청산 분포(Hyperliquid) + Liqwall ±5% 비교(실패 시 캐시/생략)."""
+    raw, raw_ts = _lq_load("liqmap_raw.json")
+    age = time.time() - raw_ts if raw_ts else 1e9
+    if raw is None or age > LIQMAP_TTL or force:
+        if _LQ_LOCK.acquire(blocking=False):
+            try:
+                raw, raw_ts = _lq_load("liqmap_raw.json")
+                age = time.time() - raw_ts if raw_ts else 1e9
+                if raw is None or age > LIQMAP_TTL or force:
+                    try:
+                        get_radar_snapshot(ttl=0.0, force=False)  # build_whales 가 liqmap_raw.json 저장
+                    except Exception:
+                        pass
+                    raw, raw_ts = _lq_load("liqmap_raw.json")
+            finally:
+                _LQ_LOCK.release()
+
+    snap, _ = load_cached_snapshot()
+    fb = {}
+    if isinstance(snap, dict):
+        for c in COINS:
+            m = fnum(((snap.get("ctx") or {}).get(c) or {}).get("mark"))
+            if m > 0:
+                fb[c] = m
+    marks, marks_src = _lq_get_marks(force=force, fallback=fb)
+    lqwall, lq_status, lq_ts = _lq_get_liqwall(force=force)
+
+    by_coin = {c: [] for c in LQ_COINS}
+    for r in (raw or {}).get("rows") or []:
+        c = r.get("c")
+        if c in by_coin:
+            by_coin[c].append(r)
+    coins = {}
+    for c in LQ_COINS:
+        mark = fnum((marks or {}).get(c))
+        if mark <= 0 and lqwall:
+            mark = fnum(((lqwall.get("now") or {}).get(c) or {}).get("price"))
+        try:
+            cc = build_liqmap_coin(c, mark, by_coin[c])
+        except Exception as e:  # noqa: BLE001
+            cc = {"coin": c, "mark": mark, "above": [], "below": [], "banner": {"kind": "none"},
+                  "error": type(e).__name__}
+        cc["liqwall_now"] = ((lqwall or {}).get("now") or {}).get(c)
+        coins[c] = cc
+    return {
+        "ok": True,
+        "as_of": int(time.time()),
+        "raw_as_of": int((raw or {}).get("as_of") or 0),
+        "wallets": int((raw or {}).get("wallets") or 0),
+        "marks_source": marks_src,
+        "coins": coins,
+        "liqwall": {
+            "status": lq_status,
+            "fetched_at": int(lq_ts) if lq_ts else None,
+            "as_of_utc": (lqwall or {}).get("as_of_utc"),
+            "as_of_text": (lqwall or {}).get("as_of_text"),
+            "exchanges": (lqwall or {}).get("exchanges") or [],
+            "exchanges_coin": "BTC",
+            "source_url": LIQWALL_URL,
+        },
+        "sources": {
+            "primary": "Hyperliquid clearinghouseState 실포지션의 liquidationPx·positionValue·szi (상위 고래 후보 계좌 전체 — 시장 전체 아님)",
+            "secondary": "liqwall.com/liquidation-heatmap 공개 페이지 (±5% 롱·숏 총합, BTC 거래소별 표)",
+            "mark": "Hyperliquid metaAndAssetCtxs markPx",
+            "disclaimer": "공개 온체인 데이터 기반 참고 지표이며 투자 권유가 아닙니다. 청산가는 교차증거금 계좌에서 계좌 전체 기준으로 계산되어 실제와 다를 수 있습니다.",
+        },
+    }
+
+
+def liqmap_cache_status() -> dict:
+    raw, raw_ts = _lq_load("liqmap_raw.json")
+    lq, lq_ts = _lq_load("liqwall_liq.json")
+    return {
+        "raw_exists": bool(raw),
+        "raw_age_sec": round(time.time() - raw_ts, 1) if raw_ts else None,
+        "wallets": int((raw or {}).get("wallets") or 0),
+        "rows": len((raw or {}).get("rows") or []),
+        "liqwall_status": "cache" if lq else "none",
+        "liqwall_age_sec": round(time.time() - lq_ts, 1) if lq_ts else None,
+        "ttl_sec": LIQMAP_TTL,
+    }

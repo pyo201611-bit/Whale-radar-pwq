@@ -30,7 +30,7 @@ services:
       - key: WHALE_STATE_TTL_SEC
         value: "10800"
       - key: APP_VERSION
-        value: "1.1.0"
+        value: "1.2.0"
       - key: BRIEFING_AUTO_BUILD
         value: "1"
       # 선택: 아래 키를 넣으면 아침 브리핑 문장 요약을 AI 로 다듬는다(없어도 규칙 기반 요약으로 동작)

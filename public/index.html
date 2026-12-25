@@ -27,6 +27,7 @@
     </div>
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button class="tab active" id="tabBtnRadar" data-tab="radar" role="tab" aria-selected="true" type="button">🐋 고래 레이더</button>
+      <button class="tab" id="tabBtnLiqmap" data-tab="liqmap" role="tab" aria-selected="false" type="button">🗺 청산맵</button>
       <button class="tab" id="tabBtnBriefing" data-tab="briefing" role="tab" aria-selected="false" type="button">☀️ 아침 브리핑</button>
     </nav>
   </div>
@@ -114,6 +115,28 @@
       </p>
       <div id="hitList" class="hit-list"></div>
       <p class="note" id="hitNotes"></p>
+    </section>
+  </main>
+
+  <!-- ───────────── 탭: 청산맵 ───────────── -->
+  <main id="panelLiqmap" role="tabpanel" aria-labelledby="tabBtnLiqmap" hidden>
+    <section class="card" aria-label="청산맵">
+      <div class="card-head">
+        <h2>🗺 청산맵 <span class="muted">고래 실청산가</span></h2>
+        <div class="chips" id="lqCoinChips" role="group" aria-label="청산맵 코인 선택"></div>
+      </div>
+      <div id="lqBanner" aria-live="polite"><div class="empty skeleton">불러오는 중…</div></div>
+      <div id="lqSummary" class="lq-summary"></div>
+      <div class="lq-block">
+        <div class="card-head">
+          <h2>어느 가격에 폭탄이 묻혔나</h2>
+          <span class="caption" id="lqLadderNote"></span>
+        </div>
+        <div class="lq-legend"><span class="short">▲ 위: 숏 청산 (급등 연료)</span><span class="long">▼ 아래: 롱 청산 (급락 연료)</span></div>
+        <div id="lqLadder" class="lq-ladder"></div>
+      </div>
+      <div id="lqDivCard" class="lq-block" hidden></div>
+      <p class="note" id="lqNote"></p>
     </section>
   </main>
 

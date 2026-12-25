@@ -9,7 +9,7 @@
  *
  * CACHE_VERSION 은 배포 메모용으로만 쓰고, 캐시 정리 기준이 된다(바꾸면 예전 캐시 삭제).
  */
-const CACHE_VERSION = "v1.1.0";
+const CACHE_VERSION = "v1.2.0";
 const SHELL_CACHE = `whale-radar-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `whale-radar-runtime-${CACHE_VERSION}`;
 

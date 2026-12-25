@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.1.0";
+  var APP_VERSION = "1.2.0";
   var HORIZONS = [1, 4, 12, 24, 48];
   var TF_LIST = ["1H", "4H"];
   var VIEWS = ["ALL", "BTC", "ETH"];
@@ -38,13 +38,14 @@
 
   var state = {
     tab: "radar",
-    S: null, HR: null, B: null,
+    S: null, HR: null, B: null, LQ: null,
     horizon: 24, coin: "BTC", tf: "1H",
     hitCoin: "ALL", hitHorizon: 24,
-    radarOffline: false, briefingOffline: false,
+    lqCoin: "BTC",
+    radarOffline: false, briefingOffline: false, lqOffline: false,
     radarMock: false, briefingMock: false,
-    radarLoading: false, briefingLoading: false,
-    lastRadarFetch: 0, lastBriefingFetch: 0
+    radarLoading: false, briefingLoading: false, lqLoading: false,
+    lastRadarFetch: 0, lastBriefingFetch: 0, lastLqFetch: 0
   };
   try {
     var saved = JSON.parse(localStorage.getItem("wr_state") || "{}");
@@ -54,6 +55,8 @@
     if (saved.hitCoin && VIEWS.indexOf(saved.hitCoin) >= 0) state.hitCoin = saved.hitCoin;
     if (saved.hitHorizon && HORIZONS.indexOf(+saved.hitHorizon) >= 0) state.hitHorizon = +saved.hitHorizon;
     if (saved.tab === "briefing") state.tab = "briefing";
+    if (saved.tab === "liqmap") state.tab = "liqmap";
+    if (saved.lqCoin === "BTC" || saved.lqCoin === "ETH" || saved.lqCoin === "SOL") state.lqCoin = saved.lqCoin;
   } catch (e) {}
   try { sessionStorage.removeItem("wr_coin"); } catch (e) {}
   // 고래 보기 방식(고래별 / 최신 변화순)과 코인 필터는 탭을 닫을 때까지만 기억한다.
@@ -69,7 +72,7 @@
     try {
       localStorage.setItem("wr_state", JSON.stringify({
         horizon: state.horizon, coin: state.coin, tf: state.tf,
-        hitCoin: state.hitCoin, hitHorizon: state.hitHorizon, tab: state.tab
+        hitCoin: state.hitCoin, hitHorizon: state.hitHorizon, tab: state.tab, lqCoin: state.lqCoin
       }));
     } catch (e) {}
   }
@@ -569,19 +572,168 @@
     if (state.tab === "briefing" && state.briefingOffline) {
       msgs.push(state.briefingMock ? "서버에 연결하지 못해 샘플 브리핑을 표시 중입니다." : "브리핑 갱신에 실패해 마지막 스냅샷을 표시 중입니다.");
     }
+    if (state.tab === "liqmap" && state.lqOffline) {
+      msgs.push(state.LQ ? "청산맵 갱신에 실패해 마지막 데이터를 표시 중입니다." : "청산맵을 불러오지 못했습니다.");
+    }
     if (msgs.length) { bar.textContent = "⚠ " + msgs.join(" ") + " 연결되면 새로고침을 눌러 주세요."; bar.hidden = false; }
     else bar.hidden = true;
   }
 
+  // ───────────── 청산맵 ─────────────
+  async function loadLiqmap(force) {
+    if (state.lqLoading) return;
+    state.lqLoading = true; setBusy(true);
+    try {
+      var j = null, off = false;
+      try {
+        j = await fetchJSON("/api/liqmap" + (force ? "?refresh=1" : ""));
+        if (j && j.ok && j.coins && Object.keys(j.coins).length) { /* ok */ } else off = true;
+      } catch (e) { off = true; }
+      if (j && j.ok && j.coins && Object.keys(j.coins).length) state.LQ = j;
+      state.lqOffline = off;
+      state.lastLqFetch = Date.now();
+      renderLqChips();
+      renderLiqmap();
+      updateHeader();
+      renderFoot();
+    } finally {
+      state.lqLoading = false; setBusy(false);
+      maybeOfflineBar();
+    }
+  }
+
+  function renderLqChips() {
+    var el = $("lqCoinChips");
+    if (!el) return;
+    el.innerHTML = ["BTC", "ETH", "SOL"].map(function (c) {
+      return chipBtn(c, state.lqCoin === c, 'data-lqcoin="' + c + '" aria-pressed="' + (state.lqCoin === c) + '"');
+    }).join("");
+  }
+
+  function renderLiqmap() {
+    var bannerEl = $("lqBanner"), sumEl = $("lqSummary"), ladEl = $("lqLadder"), noteEl = $("lqNote");
+    var divEl = $("lqDivCard"), ladNote = $("lqLadderNote");
+    if (!bannerEl) return;
+    var LQ = state.LQ;
+    if (!LQ || !LQ.coins) {
+      bannerEl.innerHTML = '<div class="lq-banner-card none"><div class="lq-banner-sub">' + (state.lqOffline ? "청산맵을 불러오지 못했어요. 잠시 후 새로고침을 눌러 주세요." : "청산맵을 불러오는 중…") + '</div></div>';
+      sumEl.innerHTML = ""; ladEl.innerHTML = ""; divEl.hidden = true; ladNote.textContent = ""; noteEl.textContent = "";
+      return;
+    }
+    var coin = state.lqCoin;
+    var cc = (LQ.coins && LQ.coins[coin]) || {};
+    var mark = cc.mark;
+    var rangeP = Math.round(cc.range_pct || 60);
+    var baseTs = LQ.raw_as_of || LQ.as_of;
+
+    // 1) 결론 배너
+    var b = cc.banner || { kind: "none" };
+    if (b.kind === "long" || b.kind === "short") {
+      var w = b.wall || {};
+      var isLong = b.kind === "long";
+      var title = isLong ? ("아래 $" + fmtPrice(w.price) + "에 롱 청산이 제일 두꺼워요") : ("위 $" + fmtPrice(w.price) + "에 숏 청산이 제일 두꺼워요");
+      var dirTxt = "현재가보다 " + Math.abs(w.pct).toFixed(1) + "% " + (isLong ? "아래" : "위");
+      var cmpTxt = (b.ratio != null)
+        ? ((isLong ? "롱 청산이 숏보다 " : "숏 청산이 롱보다 ") + Number(b.ratio).toFixed(1) + "배 많아요")
+        : (isLong ? "위쪽엔 숏 청산 벽이 없어요" : "아래쪽엔 롱 청산 벽이 없어요");
+      bannerEl.innerHTML = '<div class="lq-banner-card ' + b.kind + '">' +
+        '<div class="lq-banner-top"><span class="lq-pill ' + b.kind + '">' + (isLong ? "아래쪽 청산 주의" : "위쪽 청산 주의") + '</span>' +
+        '<span class="lq-time">' + esc(fmtKst(baseTs)) + ' 기준</span></div>' +
+        '<div class="lq-banner-title">' + esc(title) + '</div>' +
+        '<div class="lq-banner-sub">' + esc(dirTxt + " · " + cmpTxt) + '</div></div>';
+    } else {
+      bannerEl.innerHTML = '<div class="lq-banner-card none">' +
+        '<div class="lq-banner-title">' + esc(coin + " 현재가 ±" + rangeP + "% 안에 고래 청산가가 없어요") + '</div>' +
+        '<div class="lq-banner-sub">추적 중인 Hyperliquid 상위 고래 계좌의 실제 청산가 기준 · 가짜 분포 없음</div></div>';
+    }
+
+    // 2) 위 · 현재 · 아래 3칸 요약
+    function wallCard(label, wall, side) {
+      if (!wall) {
+        return '<div class="lq-sum ' + side + '"><div class="lq-sum-k">' + label + '</div><div class="lq-sum-v">—</div><div class="lq-sum-s">±' + rangeP + '% 안 없음</div></div>';
+      }
+      return '<div class="lq-sum ' + side + '"><div class="lq-sum-k">' + label + '</div>' +
+        '<div class="lq-sum-v">$' + fmtPrice(wall.price) + '</div>' +
+        '<div class="lq-sum-s">' + fmtPct(wall.pct, 1) + ' · ' + fmtUsd(wall.usd) + '</div></div>';
+    }
+    sumEl.innerHTML = wallCard("위 최대 숏벽", cc.top_short, "short") +
+      '<div class="lq-sum now"><div class="lq-sum-k">현재가 ' + esc(coin) + '</div><div class="lq-sum-v">$' + fmtPrice(mark) + '</div><div class="lq-sum-s">±' + rangeP + '% 구간</div></div>' +
+      wallCard("아래 최대 롱벽", cc.top_long, "long");
+
+    // 3) 가격대별 사다리
+    var above = cc.above || [], below = cc.below || [];
+    var maxUsd = 0;
+    above.concat(below).forEach(function (r) { if (r.usd > maxUsd) maxUsd = r.usd; });
+    var globalTop = null;
+    if (cc.top_long && cc.top_short) globalTop = cc.top_long.usd >= cc.top_short.usd ? "long" : "short";
+    else if (cc.top_long) globalTop = "long";
+    else if (cc.top_short) globalTop = "short";
+    function rowHtml(r, side) {
+      var tp = cc[side === "short" ? "top_short" : "top_long"];
+      var isTop = !!(tp && tp.price === r.price && tp.usd === r.usd);
+      var badge = "";
+      if (isTop) badge = globalTop === side ? "★ 최대 밀집" : (side === "short" ? "★ 위 최대" : "★ 아래 최대");
+      var pw = maxUsd > 0 ? Math.max(3, Math.round(r.usd / maxUsd * 100)) : 0;
+      return '<div class="lq-row ' + side + (isTop ? " top" : "") + '">' +
+        '<div class="lq-px">$' + fmtPrice(r.price) + '</div>' +
+        '<div class="lq-dist">' + fmtPct(r.pct, 1) + '</div>' +
+        '<div class="lq-barwrap"><div class="lq-bar" style="width:' + pw + '%">' + (badge ? '<span class="lq-badge">' + badge + '</span>' : '') + '</div></div>' +
+        '<div class="lq-usd">' + fmtUsd(r.usd) + '</div></div>';
+    }
+    var lad = "";
+    if (above.length) lad += above.map(function (r) { return rowHtml(r, "short"); }).join("");
+    else lad += '<div class="lq-none">▲ 위쪽 ±' + rangeP + '% 안에 숏 청산 없음</div>';
+    lad += '<div class="lq-now"><span>● 지금 ' + esc(coin) + ' $' + fmtPrice(mark) + '</span></div>';
+    if (below.length) lad += below.map(function (r) { return rowHtml(r, "long"); }).join("");
+    else lad += '<div class="lq-none">▼ 아래쪽 ±' + rangeP + '% 안에 롱 청산 없음</div>';
+    ladEl.innerHTML = lad;
+    ladNote.textContent = "실제 청산가 " + (cc.positions || 0) + "건 · ±" + rangeP + "% 구간 · 구간폭 " + (cc.band_step_pct || 1) + "%";
+
+    // 4) 거래소별 ±5% 줄다리기 (Liqwall)
+    var lq = LQ.liqwall || {};
+    var now = cc.liqwall_now;
+    var rows = [];
+    if (now && (now.long_usd || now.short_usd)) rows.push({ name: "전체 합계", long_usd: now.long_usd, short_usd: now.short_usd });
+    if (coin === "BTC") {
+      (lq.exchanges || []).forEach(function (e) { rows.push({ name: e.name, long_usd: e.long_usd, short_usd: e.short_usd }); });
+    }
+    if (!rows.length) {
+      divEl.hidden = true; divEl.innerHTML = "";
+    } else {
+      divEl.hidden = false;
+      var stTxt = lq.status === "live" ? "Liqwall 실측" : (lq.status === "stale" ? "Liqwall 이전 캐시" : "Liqwall 캐시");
+      var rhtml = rows.map(function (e) {
+        var tot = (e.long_usd || 0) + (e.short_usd || 0);
+        var lp = tot ? Math.round(e.long_usd / tot * 100) : 0;
+        return '<div class="lq-div-row"><div class="lq-div-name">' + esc(e.name) + '</div>' +
+          '<div class="lq-div-bar"><i class="long" style="width:' + lp + '%"></i><i class="short" style="width:' + (100 - lp) + '%"></i></div>' +
+          '<div class="lq-div-pct">' + lp + '%</div>' +
+          '<div class="lq-div-usd">' + fmtUsd(e.long_usd) + ' / ' + fmtUsd(e.short_usd) + '</div></div>';
+      }).join("");
+      divEl.innerHTML = '<div class="card-head"><h2>어느 거래소가 쏠렸나 <span class="muted">±5% 비율</span></h2><span class="caption">' + stTxt + '</span></div>' +
+        '<div class="lq-div-list">' + rhtml + '</div>' +
+        '<p class="lq-div-note">막대 빨강=롱 청산 · 파랑=숏 청산(±5% 안) · ' + (coin === "BTC" ? "거래소별 비교는 BTC 기준" : "거래소별 비교는 BTC만 제공(Liqwall)") +
+        ' · Liqwall ' + esc(fmtKst(lq.as_of_utc || lq.fetched_at)) + ' KST 실측' + (lq.status !== "live" ? " (캐시)" : "") + '</p>';
+    }
+
+    noteEl.innerHTML = '출처: <b>Hyperliquid 상위 고래 ' + (LQ.wallets || 0) + '개 계좌의 실제 청산가(liquidationPx)</b>를 현재가 대비 % 구간으로 묶은 분포입니다(전체 시장 아님 · 가짜 예시 없음). ' +
+      '고래 계좌는 대체로 증거금이 넉넉해 청산가가 현재가에서 멀게 걸려 있습니다. 현재가는 Hyperliquid 마크가격 기준. ' + esc(DISCLAIMER);
+  }
+
   // ───────────── 헤더/탭/푸터 ─────────────
   function updateHeader() {
-    var t = state.tab === "radar" ? "🐋 고래 레이더" : "☀️ 아침 브리핑";
+    var t = state.tab === "radar" ? "🐋 고래 레이더" : (state.tab === "liqmap" ? "🗺 청산맵" : "☀️ 아침 브리핑");
     $("appTitle").textContent = t;
     var sub = $("asOf");
     if (state.tab === "radar") {
       if (state.S && state.S.as_of) {
         var cacheStr = state.S.__mock ? " · 샘플" : (state.S.cache && state.S.cache.cache ? " · " + (state.S.cache.cache === "HIT" ? "캐시" : state.S.cache.cache === "MISS" ? "새로 수집" : "이전 캐시") : "");
         sub.textContent = "기준 " + fmtKst(state.S.as_of) + " KST · " + ageText(state.S.as_of) + cacheStr;
+      } else sub.textContent = "불러오는 중…";
+    } else if (state.tab === "liqmap") {
+      if (state.LQ) {
+        var lqTs = state.LQ.raw_as_of || state.LQ.as_of;
+        sub.textContent = "청산가 기준 " + fmtKst(lqTs) + " KST · 고래 " + (state.LQ.wallets || 0) + "개 계좌 · Liqwall " + (state.LQ.liqwall && state.LQ.liqwall.status === "live" ? "실측" : "캐시");
       } else sub.textContent = "불러오는 중…";
     } else {
       if (state.B) sub.textContent = (state.B.generated_at_kst || "") + (state.B.__mock ? " · 샘플" : "");
@@ -597,14 +749,21 @@
   function switchTab(tab) {
     state.tab = tab; saveState();
     $("panelRadar").hidden = tab !== "radar";
+    $("panelLiqmap").hidden = tab !== "liqmap";
     $("panelBriefing").hidden = tab !== "briefing";
     $("tabBtnRadar").classList.toggle("active", tab === "radar");
+    $("tabBtnLiqmap").classList.toggle("active", tab === "liqmap");
     $("tabBtnBriefing").classList.toggle("active", tab === "briefing");
     $("tabBtnRadar").setAttribute("aria-selected", tab === "radar" ? "true" : "false");
+    $("tabBtnLiqmap").setAttribute("aria-selected", tab === "liqmap" ? "true" : "false");
     $("tabBtnBriefing").setAttribute("aria-selected", tab === "briefing" ? "true" : "false");
     updateHeader(); maybeOfflineBar();
     if (tab === "briefing" && !state.B) loadBriefing(false);
     if (tab === "radar" && !state.S) loadRadar(false);
+    if (tab === "liqmap") {
+      renderLqChips(); renderLiqmap();
+      if (!state.LQ || Date.now() - state.lastLqFetch > 120000) loadLiqmap(false);
+    }
   }
 
   // ───────────── 레이더: 칩 ─────────────
@@ -1114,23 +1273,29 @@
     if (d.hitcoin) { state.hitCoin = d.hitcoin; saveState(); renderChips(); renderHitRates(); return; }
     if (d.wview) { whaleView = d.wview; try { sessionStorage.setItem("wr_wview", whaleView); } catch (e) {} renderWhales(); return; }
     if (d.wcoin) { whaleCoinFilter = d.wcoin; try { sessionStorage.setItem("wr_wcoin", whaleCoinFilter); } catch (e) {} renderWhales(); return; }
+    if (d.lqcoin) { state.lqCoin = d.lqcoin; saveState(); renderLqChips(); renderLiqmap(); return; }
     if (d.addr) { copyAddr(d.addr); return; }
   });
   $("tabBtnRadar").addEventListener("click", function () { switchTab("radar"); });
+  $("tabBtnLiqmap").addEventListener("click", function () { switchTab("liqmap"); });
   $("tabBtnBriefing").addEventListener("click", function () { switchTab("briefing"); });
   $("refreshBtn").addEventListener("click", function () {
-    if (state.tab === "radar") loadRadar(true); else loadBriefing(true);
+    if (state.tab === "radar") loadRadar(true);
+    else if (state.tab === "liqmap") loadLiqmap(true);
+    else loadBriefing(true);
   });
 
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible") return;
     var now = Date.now();
     if (state.tab === "radar" && now - state.lastRadarFetch > 120000) loadRadar(false);
+    if (state.tab === "liqmap" && now - state.lastLqFetch > 120000) loadLiqmap(false);
     if (state.tab === "briefing" && now - state.lastBriefingFetch > 30 * 60000) loadBriefing(false);
   });
   setInterval(function () {
     if (document.visibilityState !== "visible") return;
     if (state.tab === "radar" && Date.now() - state.lastRadarFetch > 60000) { loadRadar(false).catch(function () {}); }
+    if (state.tab === "liqmap" && Date.now() - state.lastLqFetch > 120000) { loadLiqmap(false).catch(function () {}); }
     if (state.S && state.S.as_of) updateHeader();
   }, 30000);
 
@@ -1158,11 +1323,12 @@
   // ───────────── 시작 ─────────────
   try {
     var qtab = new URLSearchParams(location.search).get("tab");
-    if (qtab === "briefing" || qtab === "radar") state.tab = qtab;
+    if (qtab === "briefing" || qtab === "radar" || qtab === "liqmap") state.tab = qtab;
   } catch (e) {}
   renderChips();
+  renderLqChips();
   switchTab(state.tab);
   renderFoot();
   if (state.tab === "radar") loadRadar(false);
-  else loadBriefing(false);
+  else if (state.tab === "briefing") loadBriefing(false);
 })();

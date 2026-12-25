@@ -4,6 +4,7 @@
   GET /api/health      서버·캐시 상태
   GET /api/radar       고래·OKX 수급·판단 점수 스냅샷 (파일 캐시 TTL 60초, ?refresh=1 강제 수집)
   GET /api/hit-rates   신호별 과거 적중률(정적 백테스트 JSON)
+  GET /api/liqmap      청산맵 — Hyperliquid 고래 실청산가 분포 + Liqwall ±5% 비교 (?refresh=1 강제 수집)
   GET /api/briefing    아침 브리핑 스냅샷 (없거나 오래되면 그 자리에서 생성, ?refresh=1 강제 생성)
   GET /                public/ 정적 PWA (index.html, sw.js, manifest.webmanifest, privacy.html, icons/)
 
@@ -47,7 +48,7 @@ _load_dotenv()
 
 PUBLIC_DIR = ROOT / "public"
 DATA_DIR = Path(os.environ.get("DATA_DIR") or (ROOT / "backend" / "data"))
-APP_VERSION = os.environ.get("APP_VERSION", "1.1.0")
+APP_VERSION = os.environ.get("APP_VERSION", "1.2.0")
 RADAR_TTL = float(os.environ.get("RADAR_TTL_SEC", "60"))
 BRIEFING_MAX_AGE = float(os.environ.get("BRIEFING_MAX_AGE_SEC", str(30 * 3600)))
 BRIEFING_AUTO_BUILD = os.environ.get("BRIEFING_AUTO_BUILD", "1") not in ("0", "false", "no")
@@ -142,6 +143,7 @@ def api_health():
             "auto_build": BRIEFING_AUTO_BUILD,
         },
         "hit_rates": {"signals": len(hr.get("signals") or []), "generated_at": (hr.get("meta") or {}).get("generated_at")},
+        "liqmap": radar.liqmap_cache_status(),
         "disclaimer": radar.DISCLAIMER,
     }
 
@@ -164,6 +166,17 @@ def api_hit_rates():
     if not hr:
         return JSONResponse({"ok": False, "error": "hit_rates.json not found"}, status_code=404)
     return JSONResponse(hr)
+
+
+@app.get("/api/liqmap")
+def api_liqmap(refresh: int = Query(0, description="1이면 캐시 무시하고 새로 수집")):
+    """청산맵 — 실패해도 200 + ok:false 로 답해 프런트 탭이 죽지 않게 한다."""
+    try:
+        out = radar.get_liqmap(force=bool(refresh))
+        out["ok"] = True
+        return JSONResponse(out)
+    except Exception as e:  # noqa: BLE001
+        return JSONResponse({"ok": False, "error": f"청산맵 생성 실패: {type(e).__name__}: {e}", "coins": {}}, status_code=200)
 
 
 @app.get("/api/briefing")
