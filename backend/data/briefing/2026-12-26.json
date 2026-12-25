@@ -1,0 +1,164 @@
+{
+ "ok": true,
+ "version": "pwa-1",
+ "date_kst": "2026-12-26",
+ "generated_at": "2026-12-25T22:22:29Z",
+ "generated_at_kst": "2026-12-26 07:22 KST",
+ "coins": {
+  "BTC": {
+   "usd": 50109.0,
+   "krw": 66803616.0,
+   "upbit_krw": 67583000.0,
+   "overseas_krw": 66879981.0,
+   "premium_pct": 1.05,
+   "usd_24h_pct": 2.19,
+   "upbit_24h_pct": 2.14,
+   "mark": 50096.0,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2471101503.0,
+   "volume_24h_krw": 150897724728.4015
+  },
+  "ETH": {
+   "usd": 1598.42,
+   "krw": 2130964.0,
+   "upbit_krw": 2155000.0,
+   "overseas_krw": 2133395.0,
+   "premium_pct": 1.01,
+   "usd_24h_pct": 2.41,
+   "upbit_24h_pct": 2.62,
+   "mark": 1597.2,
+   "funding_1h_pct": 0.000891,
+   "funding_8h_pct": 0.00713,
+   "oi_usd": 1055427148.0,
+   "volume_24h_krw": 72140929084.96391
+  }
+ },
+ "fx": {
+  "usd_krw": 1334.69,
+  "source": "open.er-api.com",
+  "updated_at": "Fri, 25 Dec 2026 00:02:31 +0000"
+ },
+ "fear_greed": {
+  "value": 15,
+  "label": "극단적 공포",
+  "label_en": "Extreme Fear",
+  "prev_value": 13,
+  "timestamp": "1798156800",
+  "source": "alternative.me"
+ },
+ "liquidations": {
+  "source": "OKX 선물 청산 주문(공개, 최근 표본)",
+  "count": 1000,
+  "window_minutes": 451.1,
+  "long_usd": 2195844.0,
+  "short_usd": 4440910.0,
+  "total_usd": 6636754.0,
+  "coins": {
+   "BTC": {
+    "long_usd": 1069733.0,
+    "short_usd": 2020232.0,
+    "total_usd": 3089965.0,
+    "count": 500
+   },
+   "ETH": {
+    "long_usd": 1126110.0,
+    "short_usd": 2420678.0,
+    "total_usd": 3546788.0,
+    "count": 500
+   }
+  },
+  "note": "OKX 공개 API는 최근 체결 청산 주문만 페이지 단위로 제공해 24시간 전체 합계가 아닌 최근 표본 합계입니다."
+ },
+ "hl": {
+  "BTC": {
+   "mark": 50096.0,
+   "change_24h_pct": 1.44,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2471101503.0,
+   "day_ntl_vlm": 2943217407.0
+  },
+  "ETH": {
+   "mark": 1597.2,
+   "change_24h_pct": 2.04,
+   "funding_1h_pct": 0.000891,
+   "funding_8h_pct": 0.00713,
+   "oi_usd": 1055427148.0,
+   "day_ntl_vlm": 621794570.0
+  }
+ },
+ "calendar": [],
+ "headlines": [
+  {
+   "title": "중국, 비트코인(BTC) 채굴기 제작·보관·수리까지 규정…다음 달 21일까지 의견수렴",
+   "source": "제민일보",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA5WVo1ZFJSR3hweDB0aWxYeVo5amNySWhFejgybW5EMnlYLW1BeDA5RFdPejFXa0NpNklEN2o4RHVNNW5wVmJrZVVYLVE1U2JXdjR4VG9sX213aVIzdThDRVU0TWc4LTA?oc=5",
+   "ts": 1798237087,
+   "time_kst": "12/26 07:18",
+   "query": "비트코인"
+  },
+  {
+   "title": "[속보]비트코인 5만 달러 회복",
+   "source": "블록미디어",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE94SzZ0X0VIOXpzbmk1bVhIVjJMZjAxSENZWU04RktLQ2VSZWtSYzl4WjlXNzJPWGdUSzRxa2NEWWZFVW8wblBUQTBaWlM0THc1Nnhxc0ZIZG0?oc=5",
+   "ts": 1798236651,
+   "time_kst": "12/26 07:10",
+   "query": "비트코인"
+  },
+  {
+   "title": "비트코인 세금 2029년으로 2년 유예 확정: 국회 통과 내용과 결손금 3년 이월공제 총정리",
+   "source": "고향사랑기부제 위기브",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE96ODBHTEtxSjg2V1Q3TllGTkxkUFJzVEhVb2NENzhWQmVDWEtOUWJZcHd6TzE2N2NrZFpmVzRaUEVTT2d0X3RNNTlJVUZ4TXBPdVJ4MDNR?oc=5",
+   "ts": 1798234553,
+   "time_kst": "12/26 06:35",
+   "query": "비트코인"
+  },
+  {
+   "title": "[오전 브리핑] 비트코인 6,680만원…16일 만에 5만달러 터치",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFByZnRsckMzc29fem5SZ3pTNWxHSkpIMG9GLUQ2T0JUcUY4RDBMUE56UzVHY2J4QmZ4MlZlM2dKUnhENUV4eV9HVzFn?oc=5",
+   "ts": 1798233917,
+   "time_kst": "12/26 06:25",
+   "query": "비트코인"
+  },
+  {
+   "title": "[주간코인시황] 저점 찍었나… 비트코인 5% 반등, 산타랠리 기대감",
+   "source": "IT조선",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE93Nm51dWVVWk5GVkdnUktFaWNIVnJlczFEcmZqTzB1SmdFUHNXdXRHOGpTVUp4Tk16WjUtTzdqdkg5NGtQak9scVFiNjZ6TEFqWk9FU3hlOFRodTJRVXRXX25PZ1A5YW9rVmxLcEtGZUPSAXRBVV95cUxPX3VOaEFVUnRFTXFHbXFZXzhmc1hYRERzYkRkVllWWG5jMGVwNnBPYU1FSFluak1ZUHZ2cFJkVXByc1dNRXROMmUyZENBcnBSSUdwcVNxLUJHajRoNE5jVW5VTmhEMnI1OFE4YnFsZV9aQUh6ZA?oc=5",
+   "ts": 1798233600,
+   "time_kst": "12/26 06:20",
+   "query": "비트코인"
+  },
+  {
+   "title": "[밤사이 외신] 비트코인 성탄 반등에도…외신은 ‘얇은 장’을 봤다",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5mck1jYm52Wl91VE9naFdpTHl3cWl5bmhRNTFsMS1IUnc4MVRzLVRWcGFDcFNvRHBaWG1Hd1lRWnpOQjhIQ2EtT1Jn?oc=5",
+   "ts": 1798232674,
+   "time_kst": "12/26 06:04",
+   "query": "비트코인"
+  }
+ ],
+ "errors": [],
+ "sources": [
+  "CoinGecko simple/price",
+  "Upbit ticker",
+  "open.er-api.com (USD/KRW)",
+  "alternative.me Fear & Greed",
+  "Hyperliquid metaAndAssetCtxs",
+  "OKX public liquidation-orders",
+  "ForexFactory this-week calendar",
+  "Google News RSS (ko)"
+ ],
+ "disclaimer": "공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.",
+ "summary_bullets": [
+  "BTC $50,109 (+2.19%, 24h) · ETH $1,598 (+2.41%, 24h)",
+  "김프 BTC +1.05%, ETH +1.01% — 국내 가격이 해외보다 높은 김치 프리미엄 구간",
+  "공포·탐욕 지수 15 · 극단적 공포 (전일 13)",
+  "하이퍼리퀴드 펀딩비 BTC +0.00125%/h · ETH +0.00089%/h",
+  "OKX 최근 청산 1000건(약 451분) $6.6M — 롱 $2.2M / 숏 $4.4M (숏 청산 우세)",
+  "헤드라인: 중국, 비트코인(BTC) 채굴기 제작·보관·수리까지 규정…다음 달 21일까지 의견수렴 · [속보]비트코인 5만 달러 회복"
+ ],
+ "ai_summary": null,
+ "ai_model": null
+}
