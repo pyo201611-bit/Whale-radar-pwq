@@ -98,6 +98,12 @@
     if (v >= 1) return v.toLocaleString("en-US", { maximumFractionDigits: 2 });
     return v.toLocaleString("en-US", { maximumFractionDigits: 6 });
   }
+  function fmtPx(v) {
+    if (!isNum(v)) return "—";
+    if (v >= 1000) return Math.round(v).toLocaleString("en-US");
+    return fmtPrice(v);
+  }
+  function fmtUsdShort(v) { return fmtUsd(v).replace(/\.0(M|K|B)$/, "$1"); }
   function fmtSize(v) {
     if (!isNum(v)) return "—";
     var a = Math.abs(v);
@@ -631,7 +637,7 @@
     if (b.kind === "long" || b.kind === "short") {
       var w = b.wall || {};
       var isLong = b.kind === "long";
-      var title = isLong ? ("아래 $" + fmtPrice(w.price) + "에 롱 청산이 제일 두꺼워요") : ("위 $" + fmtPrice(w.price) + "에 숏 청산이 제일 두꺼워요");
+      var title = isLong ? ("아래 $" + fmtPx(w.price) + "에 롱 청산이 제일 두꺼워요") : ("위 $" + fmtPx(w.price) + "에 숏 청산이 제일 두꺼워요");
       var dirTxt = "현재가보다 " + Math.abs(w.pct).toFixed(1) + "% " + (isLong ? "아래" : "위");
       var cmpTxt = (b.ratio != null)
         ? ((isLong ? "롱 청산이 숏보다 " : "숏 청산이 롱보다 ") + Number(b.ratio).toFixed(1) + "배 많아요")
@@ -653,11 +659,11 @@
         return '<div class="lq-sum ' + side + '"><div class="lq-sum-k">' + label + '</div><div class="lq-sum-v">—</div><div class="lq-sum-s">±' + rangeP + '% 안 없음</div></div>';
       }
       return '<div class="lq-sum ' + side + '"><div class="lq-sum-k">' + label + '</div>' +
-        '<div class="lq-sum-v">$' + fmtPrice(wall.price) + '</div>' +
-        '<div class="lq-sum-s">' + fmtPct(wall.pct, 1) + ' · ' + fmtUsd(wall.usd) + '</div></div>';
+        '<div class="lq-sum-v">$' + fmtPx(wall.price) + '</div>' +
+        '<div class="lq-sum-s">' + fmtPct(wall.pct, 1) + ' · ' + fmtUsdShort(wall.usd) + '</div></div>';
     }
     sumEl.innerHTML = wallCard("위 최대 숏벽", cc.top_short, "short") +
-      '<div class="lq-sum now"><div class="lq-sum-k">현재가 ' + esc(coin) + '</div><div class="lq-sum-v">$' + fmtPrice(mark) + '</div><div class="lq-sum-s">±' + rangeP + '% 구간</div></div>' +
+      '<div class="lq-sum now"><div class="lq-sum-k">현재가 ' + esc(coin) + '</div><div class="lq-sum-v">$' + fmtPx(mark) + '</div><div class="lq-sum-s">±' + rangeP + '% 구간</div></div>' +
       wallCard("아래 최대 롱벽", cc.top_long, "long");
 
     // 3) 가격대별 사다리
@@ -675,7 +681,7 @@
       if (isTop) badge = globalTop === side ? "★ 최대 밀집" : (side === "short" ? "★ 위 최대" : "★ 아래 최대");
       var pw = maxUsd > 0 ? Math.max(3, Math.round(r.usd / maxUsd * 100)) : 0;
       return '<div class="lq-row ' + side + (isTop ? " top" : "") + '">' +
-        '<div class="lq-px">$' + fmtPrice(r.price) + '</div>' +
+        '<div class="lq-px">$' + fmtPx(r.price) + '</div>' +
         '<div class="lq-dist">' + fmtPct(r.pct, 1) + '</div>' +
         '<div class="lq-barwrap"><div class="lq-bar" style="width:' + pw + '%">' + (badge ? '<span class="lq-badge">' + badge + '</span>' : '') + '</div></div>' +
         '<div class="lq-usd">' + fmtUsd(r.usd) + '</div></div>';
@@ -683,7 +689,7 @@
     var lad = "";
     if (above.length) lad += above.map(function (r) { return rowHtml(r, "short"); }).join("");
     else lad += '<div class="lq-none">▲ 위쪽 ±' + rangeP + '% 안에 숏 청산 없음</div>';
-    lad += '<div class="lq-now"><span>● 지금 ' + esc(coin) + ' $' + fmtPrice(mark) + '</span></div>';
+    lad += '<div class="lq-now"><span>● 지금 ' + esc(coin) + ' $' + fmtPx(mark) + '</span></div>';
     if (below.length) lad += below.map(function (r) { return rowHtml(r, "long"); }).join("");
     else lad += '<div class="lq-none">▼ 아래쪽 ±' + rangeP + '% 안에 롱 청산 없음</div>';
     ladEl.innerHTML = lad;

@@ -365,7 +365,7 @@ a { color: var(--accent); }
 .lq-sum.long .lq-sum-v, .lq-sum.long .lq-sum-s { color: var(--lq-long); }
 .lq-sum.now .lq-sum-v { color: #8a6a00; }
 @media (prefers-color-scheme: dark) { .lq-sum.now .lq-sum-v { color: var(--lq-px); } }
-.lq-sum-s { font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lq-sum-s { font-size: 11px; letter-spacing: -0.02em; font-weight: 700; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lq-block { margin-top: 18px; }
 .lq-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 2px 0 9px; font-size: 12px; font-weight: 700; }
 .lq-legend .short { color: var(--lq-short); }
