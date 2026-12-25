@@ -1,0 +1,56 @@
+name: Daily hit-rates refresh
+
+on:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-hit-rates
+  cancel-in-progress: false
+
+jobs:
+  hit-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore hit-rate history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: scripts/hit_rates_cache
+          key: hit-rates-cache-${{ github.run_id }}
+          restore-keys: |
+            hit-rates-cache-
+
+      - name: Update hit_rates.json
+        run: python3 scripts/update_hit_rates.py
+
+      - name: Save hit-rate history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scripts/hit_rates_cache
+          key: hit-rates-cache-${{ github.run_id }}
+
+      - name: Commit hit_rates.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/hit_rates.json
+          if git diff --cached --quiet; then
+            echo "No hit-rate changes to commit."
+          else
+            git commit -m "chore(hit-rates): $(TZ=Asia/Seoul date +%F) daily refresh"
+            git push
+          fi
