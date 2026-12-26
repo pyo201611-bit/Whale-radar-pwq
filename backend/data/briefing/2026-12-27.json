@@ -1,0 +1,164 @@
+{
+ "ok": true,
+ "version": "pwa-1",
+ "date_kst": "2026-12-27",
+ "generated_at": "2026-12-26T22:15:43Z",
+ "generated_at_kst": "2026-12-27 07:15 KST",
+ "coins": {
+  "BTC": {
+   "usd": 49236.0,
+   "krw": 65642194.0,
+   "upbit_krw": 66541000.0,
+   "overseas_krw": 65749262.0,
+   "premium_pct": 1.2,
+   "usd_24h_pct": -1.67,
+   "upbit_24h_pct": -1.06,
+   "mark": 49266.0,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2501402499.0,
+   "volume_24h_krw": 80712701620.69753
+  },
+  "ETH": {
+   "usd": 1574.47,
+   "krw": 2099096.0,
+   "upbit_krw": 2128000.0,
+   "overseas_krw": 2102531.0,
+   "premium_pct": 1.21,
+   "usd_24h_pct": -1.55,
+   "upbit_24h_pct": -0.7,
+   "mark": 1575.0,
+   "funding_1h_pct": 0.000248,
+   "funding_8h_pct": 0.00198,
+   "oi_usd": 1035903818.0,
+   "volume_24h_krw": 40870024816.90302
+  }
+ },
+ "fx": {
+  "usd_krw": 1335.39,
+  "source": "open.er-api.com",
+  "updated_at": "Sat, 26 Dec 2026 00:02:31 +0000"
+ },
+ "fear_greed": {
+  "value": 15,
+  "label": "극단적 공포",
+  "label_en": "Extreme Fear",
+  "prev_value": 15,
+  "timestamp": "1798243200",
+  "source": "alternative.me"
+ },
+ "liquidations": {
+  "source": "OKX 선물 청산 주문(공개, 최근 표본)",
+  "count": 1000,
+  "window_minutes": 847.2,
+  "long_usd": 1580625.0,
+  "short_usd": 3543796.0,
+  "total_usd": 5124421.0,
+  "coins": {
+   "BTC": {
+    "long_usd": 667409.0,
+    "short_usd": 2450795.0,
+    "total_usd": 3118203.0,
+    "count": 500
+   },
+   "ETH": {
+    "long_usd": 913216.0,
+    "short_usd": 1093002.0,
+    "total_usd": 2006218.0,
+    "count": 500
+   }
+  },
+  "note": "OKX 공개 API는 최근 체결 청산 주문만 페이지 단위로 제공해 24시간 전체 합계가 아닌 최근 표본 합계입니다."
+ },
+ "hl": {
+  "BTC": {
+   "mark": 49266.0,
+   "change_24h_pct": -1.68,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2501402499.0,
+   "day_ntl_vlm": 1778248696.0
+  },
+  "ETH": {
+   "mark": 1575.0,
+   "change_24h_pct": -1.61,
+   "funding_1h_pct": 0.000248,
+   "funding_8h_pct": 0.00198,
+   "oi_usd": 1035903818.0,
+   "day_ntl_vlm": 287946387.0
+  }
+ },
+ "calendar": [],
+ "headlines": [
+  {
+   "title": "비트코인 범죄 탐지 AI, 오류 수정 후 성능 66% 하락",
+   "source": "블록미디어",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwTERkX29rM3M3azFWYW1vUXVZZnVKNWVqRjU2N3NQcV9PQWQwVHpqY3dkNTNfYXM4WmZpNjdVMElCem1STWpZclFoZk42YnRwOGpHYzFoZm0?oc=5",
+   "ts": 1798321336,
+   "time_kst": "12/27 06:42",
+   "query": "비트코인"
+  },
+  {
+   "title": "[오전 브리핑] 비트코인 6,658만원대…5만달러 밑돌아, 연준 의사록 주시",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9CZ1p2QVRoMTV4QUFieDJybWN0cTRsYWJMV1k0R1ZueWMwQ3QzMFh5QTVBd1ZLUWpTVVJLQk9rUTBSTXJFSnFtMWJ3?oc=5",
+   "ts": 1798320314,
+   "time_kst": "12/27 06:25",
+   "query": "비트코인"
+  },
+  {
+   "title": "스트래티지, BTC 평가손실 224억달러…1월 주가 변수 3가지",
+   "source": "블록미디어",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0zajJDcUVVUk1mb09yTU1PaTN2d0E4aE5SeW5MVU84X0F6TUZNTFBBWEZ6UFFYdUtjZXRfcnc0M3hWbm5SQ0FENklSS3RhT3Z6VDNlQ0xmWm0?oc=5",
+   "ts": 1798320197,
+   "time_kst": "12/27 06:23",
+   "query": "비트코인"
+  },
+  {
+   "title": "리도, 라운치노즈 검증자 1,144개 순차 이탈…182,897 이더리움(ETH) 오프라인",
+   "source": "제민일보",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE13bnZNeVJLMl9USWY3ajY1R1B6UUhSbHRHRmliaTExdmVURGZxUmlxamtPMnY3OE9uNzVzWGViV01tVS1JX3EyQy1Tam9zUnNLZldUaldiLUpjVFNuYUg2QWFpd2dzZkE?oc=5",
+   "ts": 1798319823,
+   "time_kst": "12/27 06:17",
+   "query": "이더리움"
+  },
+  {
+   "title": "[밤사이 외신] 5만 달러 하루 천하…외신 눈은 31일 새벽 연준 의사록",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5fTm1uRmlGMm40TmJyV0JzRFVrcDNJWTlNNGZENUozZW5sckJaU0xYUUZKSmVXcEx1WnJUc2cwd05oY2hlNWhQcmJ3?oc=5",
+   "ts": 1798318996,
+   "time_kst": "12/27 06:03",
+   "query": "비트코인"
+  },
+  {
+   "title": "TEPCO, 비트코인 채굴 자회사 매각… 일본 잉여 에너지 시장 상업적 시험 직면",
+   "source": "FinanceFeeds",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSjAwc0dmUHlmdXZxSGJjcHhySUloNnhIX2d5NHlYV2Q5dzZVd3NmdnlDTUdOdFI2dy05Q280cHdVM2dQWDUtdUMxT19ZbU4yeTRHSGJLb3BRb2FGM21xVDRjUHpyZzdPay15cy1SMkc5WThWUE1LWWR0dTdBV0hTYjF0VWpySG9JaG5xVU9QWQ?oc=5",
+   "ts": 1798316439,
+   "time_kst": "12/27 05:20",
+   "query": "비트코인"
+  }
+ ],
+ "errors": [],
+ "sources": [
+  "CoinGecko simple/price",
+  "Upbit ticker",
+  "open.er-api.com (USD/KRW)",
+  "alternative.me Fear & Greed",
+  "Hyperliquid metaAndAssetCtxs",
+  "OKX public liquidation-orders",
+  "ForexFactory this-week calendar",
+  "Google News RSS (ko)"
+ ],
+ "disclaimer": "공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.",
+ "summary_bullets": [
+  "BTC $49,236 (-1.67%, 24h) · ETH $1,574 (-1.55%, 24h)",
+  "김프 BTC +1.20%, ETH +1.21% — 국내 가격이 해외보다 높은 김치 프리미엄 구간",
+  "공포·탐욕 지수 15 · 극단적 공포 (전일 15)",
+  "하이퍼리퀴드 펀딩비 BTC +0.00125%/h · ETH +0.00025%/h",
+  "OKX 최근 청산 1000건(약 847분) $5.1M — 롱 $1.6M / 숏 $3.5M (숏 청산 우세)",
+  "헤드라인: 비트코인 범죄 탐지 AI, 오류 수정 후 성능 66% 하락 · [오전 브리핑] 비트코인 6,658만원대…5만달러 밑돌아, 연준 의사록 주시"
+ ],
+ "ai_summary": null,
+ "ai_model": null
+}
