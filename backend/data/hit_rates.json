@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-27 21:53 UTC",
+  "generated_at": "2026-12-28 21:57 UTC",
   "horizons_hours": [
    1,
    4,
@@ -28,12 +28,12 @@
    "whale_net": "backend/data/whale_signal_log.jsonl 의 whale_net 발화(코인별, 12h 쿨다운)를 같은 규칙으로 채점. 공개 API 에 과거 스냅샷 이력이 없어 2026-12-22 이전은 미검증."
   },
   "data_availability": {
-   "okx_oi_1h": "OKX 제공 약 60일 + 로컬 누적 보관 (2026-10-23 ~ 2026-12-27, 1511개 1H)",
-   "okx_oi_4h": "OKX 제공 약 240일 + 로컬 누적 보관 (2026-04-26 ~ 2026-12-27, 1458개 4H)",
-   "okx_long_short_1h": "OKX 제공 30일 한계 → 로컬 누적 보관으로 연장 (2026-11-22 ~ 2026-12-27, 851개 1H)",
-   "okx_taker_1h": "OKX 제공 30일 한계 → 로컬 누적 보관으로 연장 (2026-11-22 ~ 2026-12-27, 851개 1H)",
-   "okx_candles_1h": "2025-12-08 ~ 2026-12-27 (9231봉)",
-   "hl_funding_hourly": "2025-12-17 ~ 2026-12-27 (9012시간)",
+   "okx_oi_1h": "OKX 제공 약 60일 + 로컬 누적 보관 (2026-10-23 ~ 2026-12-28, 1535개 1H)",
+   "okx_oi_4h": "OKX 제공 약 240일 + 로컬 누적 보관 (2026-04-26 ~ 2026-12-28, 1464개 4H)",
+   "okx_long_short_1h": "OKX 제공 30일 한계 → 로컬 누적 보관으로 연장 (2026-11-22 ~ 2026-12-28, 875개 1H)",
+   "okx_taker_1h": "OKX 제공 30일 한계 → 로컬 누적 보관으로 연장 (2026-11-22 ~ 2026-12-28, 875개 1H)",
+   "okx_candles_1h": "2025-12-08 ~ 2026-12-28 (9255봉)",
+   "hl_funding_hourly": "2025-12-17 ~ 2026-12-28 (9036시간)",
    "hl_whale_positions_history": "공개 이력 없음 (현재 스냅샷만 제공) → 2026-12-22부터 backend/data/whale_signal_log.jsonl 실측 누적"
   }
  },
@@ -46,8 +46,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2026-10-23 11:00",
-    "to": "2026-12-27 20:00",
-    "days": 65.4
+    "to": "2026-12-28 20:00",
+    "days": 66.4
    },
    "coins": {
     "BTC": {
@@ -624,8 +624,8 @@
    "cooldown_hours": 24,
    "period": {
     "from": "2026-04-26 12:00",
-    "to": "2026-12-27 20:00",
-    "days": 245.3
+    "to": "2026-12-28 20:00",
+    "days": 246.3
    },
    "coins": {
     "BTC": {
@@ -1202,8 +1202,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2026-11-22 10:00",
-    "to": "2026-12-27 20:00",
-    "days": 35.4
+    "to": "2026-12-28 20:00",
+    "days": 36.4
    },
    "coins": {
     "BTC": {
@@ -1242,24 +1242,24 @@
       }
      },
      "4": {
-      "n": 5,
+      "n": 6,
       "hit_pct": 0.0,
-      "avg_pct": -0.63,
-      "median_pct": -0.21,
-      "raw_avg_pct": -0.63,
+      "avg_pct": -0.7,
+      "median_pct": -0.23,
+      "raw_avg_pct": -0.7,
       "win_avg_ret_pct": null,
       "excursion": {
        "all": {
-        "n": 5,
-        "mae_median": -0.51,
-        "mae_p75": -0.99,
-        "mae_p90": -1.99,
+        "n": 6,
+        "mae_median": -0.75,
+        "mae_p75": -1.33,
+        "mae_p90": -2.05,
         "mae_worst": -2.65,
-        "mfe_median": 0.85,
-        "mfe_p75": 0.95,
-        "mfe_p90": 1.11,
+        "mfe_median": 0.6,
+        "mfe_p75": 0.92,
+        "mfe_p90": 1.08,
         "mfe_max": 1.22,
-        "mfe_avg": 0.69
+        "mfe_avg": 0.63
        },
        "wins_only": {
         "n": 0,
@@ -1276,24 +1276,24 @@
       }
      },
      "12": {
-      "n": 5,
-      "hit_pct": 20.0,
-      "avg_pct": -1.18,
-      "median_pct": -0.64,
-      "raw_avg_pct": -1.18,
+      "n": 6,
+      "hit_pct": 16.7,
+      "avg_pct": -1.57,
+      "median_pct": -0.88,
+      "raw_avg_pct": -1.57,
       "win_avg_ret_pct": 0.81,
       "excursion": {
        "all": {
-        "n": 5,
-        "mae_median": -1.83,
-        "mae_p75": -1.95,
-        "mae_p90": -3.48,
+        "n": 6,
+        "mae_median": -1.89,
+        "mae_p75": -3.4,
+        "mae_p90": -4.2,
         "mae_worst": -4.5,
-        "mfe_median": 0.95,
-        "mfe_p75": 1.22,
-        "mfe_p90": 1.49,
+        "mfe_median": 0.72,
+        "mfe_p75": 1.15,
+        "mfe_p90": 1.45,
         "mfe_max": 1.67,
-        "mfe_avg": 0.94
+        "mfe_avg": 0.84
        },
        "wins_only": {
         "n": 1,
@@ -1310,24 +1310,24 @@
       }
      },
      "24": {
-      "n": 5,
-      "hit_pct": 40.0,
-      "avg_pct": -2.39,
-      "median_pct": -3.03,
-      "raw_avg_pct": -2.39,
+      "n": 6,
+      "hit_pct": 33.3,
+      "avg_pct": -2.51,
+      "median_pct": -3.08,
+      "raw_avg_pct": -2.51,
       "win_avg_ret_pct": 0.84,
       "excursion": {
        "all": {
-        "n": 5,
-        "mae_median": -3.14,
-        "mae_p75": -5.57,
-        "mae_p90": -6.55,
+        "n": 6,
+        "mae_median": -4.07,
+        "mae_p75": -5.43,
+        "mae_p90": -6.39,
         "mae_worst": -7.21,
-        "mfe_median": 1.22,
-        "mfe_p75": 2.77,
-        "mfe_p90": 4.7,
+        "mfe_median": 1.08,
+        "mfe_p75": 2.38,
+        "mfe_p90": 4.38,
         "mfe_max": 5.99,
-        "mfe_avg": 2.25
+        "mfe_avg": 1.93
        },
        "wins_only": {
         "n": 2,
@@ -1379,18 +1379,18 @@
      },
      "short_win_avg": {
       "w3h": {
-       "n_total": 5,
+       "n_total": 6,
        "n_win": 1,
        "win_mfe_avg_pct": 0.85,
        "win_close_avg_pct": 0.64,
-       "all_mfe_avg_pct": 0.68
+       "all_mfe_avg_pct": 0.63
       },
       "w12h": {
-       "n_total": 5,
+       "n_total": 6,
        "n_win": 1,
        "win_mfe_avg_pct": 1.67,
        "win_close_avg_pct": 0.81,
-       "all_mfe_avg_pct": 0.94
+       "all_mfe_avg_pct": 0.84
       }
      }
     },
@@ -1430,24 +1430,24 @@
       }
      },
      "4": {
-      "n": 6,
-      "hit_pct": 50.0,
-      "avg_pct": -0.26,
-      "median_pct": -0.17,
-      "raw_avg_pct": -0.26,
+      "n": 7,
+      "hit_pct": 42.9,
+      "avg_pct": -0.44,
+      "median_pct": -0.43,
+      "raw_avg_pct": -0.44,
       "win_avg_ret_pct": 0.26,
       "excursion": {
        "all": {
-        "n": 6,
-        "mae_median": -0.72,
-        "mae_p75": -1.08,
-        "mae_p90": -1.69,
+        "n": 7,
+        "mae_median": -0.74,
+        "mae_p75": -1.5,
+        "mae_p90": -1.96,
         "mae_worst": -2.2,
-        "mfe_median": 0.58,
-        "mfe_p75": 0.67,
-        "mfe_p90": 0.8,
+        "mfe_median": 0.57,
+        "mfe_p75": 0.64,
+        "mfe_p90": 0.78,
         "mfe_max": 0.9,
-        "mfe_avg": 0.62
+        "mfe_avg": 0.55
        },
        "wins_only": {
         "n": 3,
@@ -1464,24 +1464,24 @@
       }
      },
      "12": {
-      "n": 6,
-      "hit_pct": 50.0,
-      "avg_pct": -0.2,
-      "median_pct": -0.35,
-      "raw_avg_pct": -0.2,
+      "n": 7,
+      "hit_pct": 42.9,
+      "avg_pct": -0.64,
+      "median_pct": -0.87,
+      "raw_avg_pct": -0.64,
       "win_avg_ret_pct": 0.8,
       "excursion": {
        "all": {
-        "n": 6,
-        "mae_median": -1.59,
-        "mae_p75": -2.2,
-        "mae_p90": -2.69,
-        "mae_worst": -3.05,
-        "mfe_median": 1.19,
-        "mfe_p75": 1.74,
-        "mfe_p90": 2.13,
+        "n": 7,
+        "mae_median": -1.79,
+        "mae_p75": -2.69,
+        "mae_p90": -3.29,
+        "mae_worst": -3.65,
+        "mfe_median": 1.1,
+        "mfe_p75": 1.58,
+        "mfe_p90": 2.08,
         "mfe_max": 2.37,
-        "mfe_avg": 1.32
+        "mfe_avg": 1.15
        },
        "wins_only": {
         "n": 3,
@@ -1498,24 +1498,24 @@
       }
      },
      "24": {
-      "n": 6,
-      "hit_pct": 66.7,
-      "avg_pct": 0.23,
-      "median_pct": 0.16,
-      "raw_avg_pct": 0.23,
+      "n": 7,
+      "hit_pct": 57.1,
+      "avg_pct": -0.39,
+      "median_pct": 0.1,
+      "raw_avg_pct": -0.39,
       "win_avg_ret_pct": 1.14,
       "excursion": {
        "all": {
-        "n": 6,
-        "mae_median": -1.99,
-        "mae_p75": -3.05,
-        "mae_p90": -3.74,
-        "mae_worst": -4.19,
-        "mfe_median": 1.82,
-        "mfe_p75": 3.52,
-        "mfe_p90": 5.6,
+        "n": 7,
+        "mae_median": -2.33,
+        "mae_p75": -3.74,
+        "mae_p90": -4.72,
+        "mae_worst": -5.51,
+        "mfe_median": 1.27,
+        "mfe_p75": 3.14,
+        "mfe_p90": 5.26,
         "mfe_max": 7.3,
-        "mfe_avg": 2.77
+        "mfe_avg": 2.39
        },
        "wins_only": {
         "n": 4,
@@ -1567,18 +1567,18 @@
      },
      "short_win_avg": {
       "w3h": {
-       "n_total": 6,
+       "n_total": 7,
        "n_win": 3,
        "win_mfe_avg_pct": 0.5,
        "win_close_avg_pct": 0.15,
-       "all_mfe_avg_pct": 0.52
+       "all_mfe_avg_pct": 0.47
       },
       "w12h": {
-       "n_total": 6,
+       "n_total": 7,
        "n_win": 3,
        "win_mfe_avg_pct": 1.79,
        "win_close_avg_pct": 0.8,
-       "all_mfe_avg_pct": 1.32
+       "all_mfe_avg_pct": 1.15
       }
      }
     },
@@ -1618,24 +1618,24 @@
       }
      },
      "4": {
-      "n": 11,
-      "hit_pct": 27.3,
-      "avg_pct": -0.43,
-      "median_pct": -0.19,
-      "raw_avg_pct": -0.43,
+      "n": 13,
+      "hit_pct": 23.1,
+      "avg_pct": -0.56,
+      "median_pct": -0.33,
+      "raw_avg_pct": -0.56,
       "win_avg_ret_pct": 0.26,
       "excursion": {
        "all": {
-        "n": 11,
-        "mae_median": -0.7,
-        "mae_p75": -1.09,
-        "mae_p90": -2.2,
+        "n": 13,
+        "mae_median": -0.74,
+        "mae_p75": -1.44,
+        "mae_p90": -2.12,
         "mae_worst": -2.65,
-        "mfe_median": 0.59,
-        "mfe_p75": 0.88,
-        "mfe_p90": 0.95,
+        "mfe_median": 0.57,
+        "mfe_p75": 0.85,
+        "mfe_p90": 0.94,
         "mfe_max": 1.22,
-        "mfe_avg": 0.65
+        "mfe_avg": 0.59
        },
        "wins_only": {
         "n": 3,
@@ -1652,24 +1652,24 @@
       }
      },
      "12": {
-      "n": 11,
-      "hit_pct": 36.4,
-      "avg_pct": -0.65,
-      "median_pct": -0.49,
-      "raw_avg_pct": -0.65,
+      "n": 13,
+      "hit_pct": 30.8,
+      "avg_pct": -1.07,
+      "median_pct": -0.88,
+      "raw_avg_pct": -1.07,
       "win_avg_ret_pct": 0.8,
       "excursion": {
        "all": {
-        "n": 11,
-        "mae_median": -1.79,
-        "mae_p75": -2.14,
-        "mae_p90": -3.05,
+        "n": 13,
+        "mae_median": -1.83,
+        "mae_p75": -3.05,
+        "mae_p90": -3.84,
         "mae_worst": -4.5,
-        "mfe_median": 1.1,
-        "mfe_p75": 1.47,
-        "mfe_p90": 1.89,
+        "mfe_median": 0.95,
+        "mfe_p75": 1.27,
+        "mfe_p90": 1.85,
         "mfe_max": 2.37,
-        "mfe_avg": 1.15
+        "mfe_avg": 1.01
        },
        "wins_only": {
         "n": 4,
@@ -1686,24 +1686,24 @@
       }
      },
      "24": {
-      "n": 11,
-      "hit_pct": 54.6,
-      "avg_pct": -0.96,
-      "median_pct": -1.43,
-      "raw_avg_pct": -0.96,
+      "n": 13,
+      "hit_pct": 46.1,
+      "avg_pct": -1.37,
+      "median_pct": -1.49,
+      "raw_avg_pct": -1.37,
       "win_avg_ret_pct": 1.04,
       "excursion": {
        "all": {
-        "n": 11,
-        "mae_median": -2.33,
-        "mae_p75": -3.74,
-        "mae_p90": -5.57,
+        "n": 13,
+        "mae_median": -3.14,
+        "mae_p75": -5.01,
+        "mae_p90": -5.56,
         "mae_worst": -7.21,
-        "mfe_median": 1.27,
-        "mfe_p75": 3.34,
-        "mfe_p90": 5.99,
+        "mfe_median": 1.22,
+        "mfe_p75": 2.77,
+        "mfe_p90": 5.57,
         "mfe_max": 7.3,
-        "mfe_avg": 2.53
+        "mfe_avg": 2.18
        },
        "wins_only": {
         "n": 6,
@@ -1755,18 +1755,18 @@
      },
      "short_win_avg": {
       "w3h": {
-       "n_total": 11,
+       "n_total": 13,
        "n_win": 4,
        "win_mfe_avg_pct": 0.59,
        "win_close_avg_pct": 0.27,
-       "all_mfe_avg_pct": 0.59
+       "all_mfe_avg_pct": 0.54
       },
       "w12h": {
-       "n_total": 11,
+       "n_total": 13,
        "n_win": 4,
        "win_mfe_avg_pct": 1.76,
        "win_close_avg_pct": 0.8,
-       "all_mfe_avg_pct": 1.15
+       "all_mfe_avg_pct": 1.01
       }
      }
     }
@@ -1780,8 +1780,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2026-11-22 10:00",
-    "to": "2026-12-27 20:00",
-    "days": 35.4
+    "to": "2026-12-28 20:00",
+    "days": 36.4
    },
    "coins": {
     "BTC": {
@@ -2358,8 +2358,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2026-11-22 10:00",
-    "to": "2026-12-27 20:00",
-    "days": 35.4
+    "to": "2026-12-28 20:00",
+    "days": 36.4
    },
    "coins": {
     "BTC": {
@@ -2936,8 +2936,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2026-11-22 10:00",
-    "to": "2026-12-27 20:00",
-    "days": 35.4
+    "to": "2026-12-28 20:00",
+    "days": 36.4
    },
    "coins": {
     "BTC": {
@@ -3514,8 +3514,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2025-12-17 09:00",
-    "to": "2026-12-27 20:00",
-    "days": 375.5
+    "to": "2026-12-28 20:00",
+    "days": 376.5
    },
    "coins": {
     "BTC": {
@@ -4092,8 +4092,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2025-12-17 09:00",
-    "to": "2026-12-27 20:00",
-    "days": 375.5
+    "to": "2026-12-28 20:00",
+    "days": 376.5
    },
    "coins": {
     "BTC": {
@@ -4670,8 +4670,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2025-12-17 09:00",
-    "to": "2026-12-27 20:00",
-    "days": 375.5
+    "to": "2026-12-28 20:00",
+    "days": 376.5
    },
    "coins": {
     "BTC": {
@@ -5248,8 +5248,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2025-12-17 09:00",
-    "to": "2026-12-27 20:00",
-    "days": 375.5
+    "to": "2026-12-28 20:00",
+    "days": 376.5
    },
    "coins": {
     "BTC": {
@@ -5826,8 +5826,8 @@
    "cooldown_hours": 12,
    "period": {
     "from": "2026-12-22 18:00",
-    "to": "2026-12-27 21:00",
-    "days": 5.1
+    "to": "2026-12-28 21:00",
+    "days": 6.1
    },
    "coins": {
     "BTC": {
