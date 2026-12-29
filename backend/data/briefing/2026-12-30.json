@@ -1,0 +1,176 @@
+{
+ "ok": true,
+ "version": "pwa-1",
+ "date_kst": "2026-12-30",
+ "generated_at": "2026-12-29T22:18:35Z",
+ "generated_at_kst": "2026-12-30 07:18 KST",
+ "coins": {
+  "BTC": {
+   "usd": 48163.0,
+   "krw": 64147038.0,
+   "upbit_krw": 64972000.0,
+   "overseas_krw": 64470992.0,
+   "premium_pct": 0.78,
+   "usd_24h_pct": -0.89,
+   "upbit_24h_pct": -1.66,
+   "mark": 48153.0,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2669077019.0,
+   "volume_24h_krw": 88388105118.68701
+  },
+  "ETH": {
+   "usd": 1540.24,
+   "krw": 2051398.0,
+   "upbit_krw": 2082000.0,
+   "overseas_krw": 2061765.0,
+   "premium_pct": 0.98,
+   "usd_24h_pct": -1.1,
+   "upbit_24h_pct": -1.75,
+   "mark": 1540.3,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 1033152961.0,
+   "volume_24h_krw": 40385810110.98268
+  }
+ },
+ "fx": {
+  "usd_krw": 1338.6,
+  "source": "open.er-api.com",
+  "updated_at": "Tue, 29 Dec 2026 00:02:31 +0000"
+ },
+ "fear_greed": {
+  "value": 12,
+  "label": "극단적 공포",
+  "label_en": "Extreme Fear",
+  "prev_value": 13,
+  "timestamp": "1798502400",
+  "source": "alternative.me"
+ },
+ "liquidations": {
+  "source": "OKX 선물 청산 주문(공개, 최근 표본)",
+  "count": 1000,
+  "window_minutes": 397.3,
+  "long_usd": 5162049.0,
+  "short_usd": 1559776.0,
+  "total_usd": 6721825.0,
+  "coins": {
+   "BTC": {
+    "long_usd": 2329558.0,
+    "short_usd": 868262.0,
+    "total_usd": 3197819.0,
+    "count": 500
+   },
+   "ETH": {
+    "long_usd": 2832492.0,
+    "short_usd": 691514.0,
+    "total_usd": 3524006.0,
+    "count": 500
+   }
+  },
+  "note": "OKX 공개 API는 최근 체결 청산 주문만 페이지 단위로 제공해 24시간 전체 합계가 아닌 최근 표본 합계입니다."
+ },
+ "hl": {
+  "BTC": {
+   "mark": 48153.0,
+   "change_24h_pct": -1.07,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 2669077019.0,
+   "day_ntl_vlm": 2485051627.0
+  },
+  "ETH": {
+   "mark": 1540.3,
+   "change_24h_pct": -1.19,
+   "funding_1h_pct": 0.00125,
+   "funding_8h_pct": 0.01,
+   "oi_usd": 1033152961.0,
+   "day_ntl_vlm": 528933538.0
+  }
+ },
+ "calendar": [
+  {
+   "time_kst": "12/31 04:00",
+   "ts": 1798657200,
+   "country": "USD",
+   "title": "FOMC Meeting Minutes",
+   "impact": "High",
+   "impact_ko": "높음",
+   "forecast": "",
+   "previous": ""
+  }
+ ],
+ "headlines": [
+  {
+   "title": "비트코인(BTC) 현물 ETF, 3거래일 연속 유입...그래도 '연간 순유출' 유력",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFAzQmhjZnZiQTViQWJTblMwZTgwS3l4MHhqd0VpZW1sdzh4aHNGaWdicmdHMl9raE8tOG03MUxfdzdqbVJYU3JqYnBR?oc=5",
+   "ts": 1798581600,
+   "time_kst": "12/30 07:00",
+   "query": "비트코인"
+  },
+  {
+   "title": "[아듀 2026] 비트코인, 날개 없는 추락… 시험대 오른 가상자산",
+   "source": "IT조선",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0tWkZKY0IxWm9rNTVUZFhoQWhxRlRBUHV3ZENvMVJOdVNla0pkZTlJQlpXSzg3TmRUOWNhY2FuR3NDMmRsNUk0cnZPZUstemJ4RXFKRGtQR1FyTXR1R1FrOFFZYU8zZlNSX2lzZDNrS2rSAXRBVV95cUxOdXE0bTJILWEwRHUxVEh5TEV0ZTFnTkVLdFAwRm5BUXJSOVJmOGRTQ0VVVlJPa2ZKWUlrdmR6TDZvcWp0RmZvRHlyRDQtWG1lb0ZodlA3aWVOVXpURVRDUDZMY0FkOUxJTXp0ZWlwX3VObXVRaA?oc=5",
+   "ts": 1798579800,
+   "time_kst": "12/30 06:30",
+   "query": "비트코인"
+  },
+  {
+   "title": "[오전 브리핑] 비트코인 6,489만원…4만8,000달러 선 하회",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1HaVA4WmQzUUZLVFRWZjJCUDJodm1rRmZLZVFGVUYwMzBoX1ZFaC1UZFh2ZVc2bE5neWhDMG5CU1FQVjRjNUMxeTl3?oc=5",
+   "ts": 1798579508,
+   "time_kst": "12/30 06:25",
+   "query": "비트코인"
+  },
+  {
+   "title": "21셰어즈 이더리움 스태킹 ETF, 내년 1월 상장폐지 및 펀드 청산 결정",
+   "source": "데이터투자",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA4MTFaLURaTVFCNE95QVBnZWotSk1sdDJqeE14eUd0dnU2N3liemlkV1JZOTFxcTYzNVVWYmgzbzNudW5qWkNQTWZSMjB3Qk8zaW9femI4djByOXNkSDVhV0JFaU1BVTUxMDIyakdpa1lyMGs?oc=5",
+   "ts": 1798578501,
+   "time_kst": "12/30 06:08",
+   "query": "이더리움"
+  },
+  {
+   "title": "[뉴욕 코인시황/마감] 미 국채금리 상승에…비트코인 1.4%↓·4만7000달러대",
+   "source": "블록미디어",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5VYzVRYU5sR081clJDempKRklFcDV3Z2hLRTc5OUdhcTFpU0prSTdnRHNMUDlIUmhRMWJkZnMydl9Ba2FpVkF0MUE2eGtxSjc1bDA1dUUybWU?oc=5",
+   "ts": 1798577985,
+   "time_kst": "12/30 05:59",
+   "query": "비트코인"
+  },
+  {
+   "title": "비트코인, 2027년 말 10만달러 도달 계약 29%",
+   "source": "토큰포스트",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkRHljQ1dfbDVQYi1IXzYwUmxLTXBwT2pLR0VjYnJQc2pvYk5pZGs2dnByd2VHeF9xMVl4dXR0aWJJM1ZhZFRvY2o1TXJORjE0c2N3SXhSVTBicVd0VnJxTdIBZkFVX3lxTE52X0VtOFFLQW0zWk5LTjdCbFRxLWwtSkVjUU9mR1hlZXh5OEhtdFo2bVdtMXlzXzlBeTI3S2lWTGpfMXY0VDhXSFpJYUMycnZSLUd6TE9XaGg4ZEw3aGRXVTNrcnphUQ?oc=5",
+   "ts": 1798577150,
+   "time_kst": "12/30 05:45",
+   "query": "비트코인"
+  }
+ ],
+ "errors": [],
+ "sources": [
+  "CoinGecko simple/price",
+  "Upbit ticker",
+  "open.er-api.com (USD/KRW)",
+  "alternative.me Fear & Greed",
+  "Hyperliquid metaAndAssetCtxs",
+  "OKX public liquidation-orders",
+  "ForexFactory this-week calendar",
+  "Google News RSS (ko)"
+ ],
+ "disclaimer": "공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.",
+ "summary_bullets": [
+  "BTC $48,163 (-0.89%, 24h) · ETH $1,540 (-1.10%, 24h)",
+  "김프 BTC +0.78%, ETH +0.98% — 국내 가격이 해외보다 높은 김치 프리미엄 구간",
+  "공포·탐욕 지수 12 · 극단적 공포 (전일 13)",
+  "하이퍼리퀴드 펀딩비 BTC +0.00125%/h · ETH +0.00125%/h",
+  "OKX 최근 청산 1000건(약 397분) $6.7M — 롱 $5.2M / 숏 $1.6M (롱 청산 우세)",
+  "주요 일정: 12/31 04:00 FOMC Meeting Minutes (높음)",
+  "헤드라인: 비트코인(BTC) 현물 ETF, 3거래일 연속 유입...그래도 '연간 순유출' 유력 · [아듀 2026] 비트코인, 날개 없는 추락… 시험대 오른 가상자산"
+ ],
+ "ai_summary": null,
+ "ai_model": null
+}
