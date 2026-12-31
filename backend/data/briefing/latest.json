@@ -1,70 +1,70 @@
 {
  "ok": true,
  "version": "pwa-1",
- "date_kst": "2026-12-31",
- "generated_at": "2026-12-30T23:44:45Z",
- "generated_at_kst": "2026-12-31 08:44 KST",
+ "date_kst": "2027-01-01",
+ "generated_at": "2026-12-31T22:23:08Z",
+ "generated_at_kst": "2027-01-01 07:23 KST",
  "coins": {
   "BTC": {
-   "usd": 49766.0,
-   "krw": 66411163.0,
-   "upbit_krw": 66971000.0,
-   "overseas_krw": 66255466.0,
-   "premium_pct": 1.08,
-   "usd_24h_pct": 3.58,
-   "upbit_24h_pct": 3.27,
-   "mark": 49776.0,
+   "usd": 49617.0,
+   "krw": 66031339.0,
+   "upbit_krw": 67158000.0,
+   "overseas_krw": 66183124.0,
+   "premium_pct": 1.47,
+   "usd_24h_pct": -0.04,
+   "upbit_24h_pct": -0.13,
+   "mark": 49678.0,
    "funding_1h_pct": 0.00125,
    "funding_8h_pct": 0.01,
-   "oi_usd": 2702183909.0,
-   "volume_24h_krw": 107343715021.41982
+   "oi_usd": 2919702339.0,
+   "volume_24h_krw": 188629773917.99802
   },
   "ETH": {
-   "usd": 1586.08,
-   "krw": 2116576.0,
-   "upbit_krw": 2134000.0,
-   "overseas_krw": 2111612.0,
-   "premium_pct": 1.06,
-   "usd_24h_pct": 3.21,
-   "upbit_24h_pct": 2.94,
-   "mark": 1587.3,
-   "funding_1h_pct": 0.00125,
-   "funding_8h_pct": 0.01,
-   "oi_usd": 1039394856.0,
-   "volume_24h_krw": 50518831360.65278
+   "usd": 1606.7,
+   "krw": 2138223.0,
+   "upbit_krw": 2176000.0,
+   "overseas_krw": 2143145.0,
+   "premium_pct": 1.53,
+   "usd_24h_pct": 1.18,
+   "upbit_24h_pct": 1.45,
+   "mark": 1608.0,
+   "funding_1h_pct": 0.000952,
+   "funding_8h_pct": 0.00762,
+   "oi_usd": 1011329550.0,
+   "volume_24h_krw": 84123235628.80254
   }
  },
  "fx": {
-  "usd_krw": 1331.34,
+  "usd_krw": 1333.88,
   "source": "open.er-api.com",
-  "updated_at": "Wed, 30 Dec 2026 00:02:32 +0000"
+  "updated_at": "Thu, 31 Dec 2026 00:02:31 +0000"
  },
  "fear_greed": {
-  "value": 10,
+  "value": 19,
   "label": "극단적 공포",
   "label_en": "Extreme Fear",
-  "prev_value": 12,
-  "timestamp": "1798588800",
+  "prev_value": 10,
+  "timestamp": "1798675200",
   "source": "alternative.me"
  },
  "liquidations": {
   "source": "OKX 선물 청산 주문(공개, 최근 표본)",
   "count": 1000,
-  "window_minutes": 337.7,
-  "long_usd": 1133527.0,
-  "short_usd": 11835151.0,
-  "total_usd": 12968678.0,
+  "window_minutes": 356.0,
+  "long_usd": 8662385.0,
+  "short_usd": 2841477.0,
+  "total_usd": 11503862.0,
   "coins": {
    "BTC": {
-    "long_usd": 161935.0,
-    "short_usd": 8205573.0,
-    "total_usd": 8367507.0,
+    "long_usd": 6302838.0,
+    "short_usd": 1596242.0,
+    "total_usd": 7899080.0,
     "count": 500
    },
    "ETH": {
-    "long_usd": 971592.0,
-    "short_usd": 3629578.0,
-    "total_usd": 4601171.0,
+    "long_usd": 2359547.0,
+    "short_usd": 1245235.0,
+    "total_usd": 3604782.0,
     "count": 500
    }
   },
@@ -72,71 +72,71 @@
  },
  "hl": {
   "BTC": {
-   "mark": 49776.0,
-   "change_24h_pct": 3.56,
+   "mark": 49678.0,
+   "change_24h_pct": 0.22,
    "funding_1h_pct": 0.00125,
    "funding_8h_pct": 0.01,
-   "oi_usd": 2702183909.0,
-   "day_ntl_vlm": 2879087505.0
+   "oi_usd": 2919702339.0,
+   "day_ntl_vlm": 4225962279.0
   },
   "ETH": {
-   "mark": 1587.3,
-   "change_24h_pct": 3.29,
-   "funding_1h_pct": 0.00125,
-   "funding_8h_pct": 0.01,
-   "oi_usd": 1039394856.0,
-   "day_ntl_vlm": 687600890.0
+   "mark": 1608.0,
+   "change_24h_pct": 1.44,
+   "funding_1h_pct": 0.000952,
+   "funding_8h_pct": 0.00762,
+   "oi_usd": 1011329550.0,
+   "day_ntl_vlm": 846049958.0
   }
  },
  "calendar": [],
  "headlines": [
   {
-   "title": "트럼프·푸틴 “우크라 평화협상”…비트코인 5만달러 임박",
-   "source": "마켓인",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE84cGFqUl9wb2RRRWlJTkx3blp1cTFORlo5VWhtUDJFekpBajBnSEJYdlBFQ2p6Qml6ZjJ3YjVPXzVrOFF4bG95WmktMzR5aTN4SUtkUkdZdGdhNWxCc1lxa0tqNFk3eDhsVFhrZkotTUFDakU?oc=5",
-   "ts": 1798673686,
-   "time_kst": "12/31 08:34",
+   "title": "\"거래소가 채택할 블록체인이 최대 승자\"…이더리움 표준화 전망 수정",
+   "source": "토큰포스트",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42TW5uc3BZZ3BvYy1PM2ZRcEN3Yk83YWxTdDlIQklFVi1kVGFvam1LZXpRZW5PcVZkNXE4R2JLMHhXSzJGX2RSdjk1VkRZR01wUm9UVll5YW1mWjdmbC1QONIBZkFVX3lxTFBSb1hNOHFvVEtwdzcyaXZCTWgtby1ZLWNweDZTWmpXbGsza0c5YmFtblo0Rlhfd1hyV2FwWTVvcDRwUjl5SDJ5djRrWmpBSXdqOTZKODlHVThxVFVxQWZScEphMUljQQ?oc=5",
+   "ts": 1798755163,
+   "time_kst": "01/01 07:12",
+   "query": "이더리움"
+  },
+  {
+   "title": "이더리움, 0x00 출금 자격 단계적 폐지 추진",
+   "source": "토큰포스트",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9BcnpHbHhmOTlCcjdHSHVmdzBsUjRYanVlaE9SNmMwM2RZamRwWU9MOVBSVzlnQmJJb296WW4zcXppV0FwalV6aUtqWWdEUTZ2LTlQR2xuQlhaeDTSAWBBVV95cUxPVC03OGNuMXJVV3N0eE1XdGFlSjNUYnZfTzhRa3VYbndLaElWb1RrQmZpbzhnZWRLX1FHN2g5enR5bDJBbmF4RlpFX1NNSUd5Wkx5NU1heVFtOG8wdUxERUE?oc=5",
+   "ts": 1798754434,
+   "time_kst": "01/01 07:00",
+   "query": "이더리움"
+  },
+  {
+   "title": "“망한 것 같다”…비트코인, 17년 만에 깨진 ‘불패 공식’",
+   "source": "헤럴드경제",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE14d0t6WHY2aGFwX3duLUUxRjhYM0UtT19fSVg1ZW1oaWRVOFhFLVlFX2pBR1lGMmpXNEw5NGliZGVJZnpqSGVhREZxNGxqaGRDcm1SMF9Law?oc=5",
+   "ts": 1798754400,
+   "time_kst": "01/01 07:00",
    "query": "비트코인"
   },
   {
-   "title": "[코인시황] 비트코인, 美 연준 매파 기조에도 반등…5만달러 근접",
-   "source": "블록미디어",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1lM2dpQUR4VGgxWGxOOTlyZUMxc2JEZFFrT09lZlRNcDd2MENqWE1fT3hBYlc0RXZBd3Q1QmpVSEprb0FmYUprQ0psVUdyR3FpazZxWUNhQzI?oc=5",
-   "ts": 1798673343,
-   "time_kst": "12/31 08:29",
+   "title": "[오전 브리핑] 비트코인 6,685만원…백악관 양자내성 전환 권고",
+   "source": "코인리더스",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5WZmt4bHRjNklITkIxdkhJdU1PNF9zLTJVeWxHSHhjWVNTY1kzTXkycW9lQUFXcmxJTTNBX1pOaXhHamV4VUx4WUdB?oc=5",
+   "ts": 1798752918,
+   "time_kst": "01/01 06:35",
    "query": "비트코인"
   },
   {
-   "title": "2026년 1,000달러 투자 성적표…비트코인 552달러·금 830달러 vs 美 단기 국채 1,037달러 ‘나 홀로 수익’",
-   "source": "블록체인투데이",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBROWQ4aW5xazN2TEVYNGl4cHFqQVlibmZQYTBKUktPMVJSc0VKTmdwakNqeExMWVFfeDhQWEF5NEVTZXVKdjlweXRnTVUzLTJUR2Rra1o5a3RZZWRIRVF5OUFhanVUdnVQS3dib1owbW4?oc=5",
-   "ts": 1798672500,
-   "time_kst": "12/31 08:15",
-   "query": "비트코인"
+   "title": "이더리움 재단 AI, ECDLP 벤치마크 돌파",
+   "source": "Bitcoin News",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQWXQ2QWlZaEZrNzYyNHRhbzZLakt1aTVxWkR2Qy1sLWVXUDhDRDQyZDd5LUh0c2tNazhhWHh1Q1VDTDVYRTlEb21UR21sLWlfSlA1X0E4SWNYN2k3VzRncFhMcVZURXNmd0h1b2hyemxIclFUa3NveEtjMmVaSkM5Qm50T2M5UQ?oc=5",
+   "ts": 1798751460,
+   "time_kst": "01/01 06:11",
+   "query": "이더리움"
   },
   {
-   "title": "비트코인 4만9638달러…지캐시·니어 두 자릿수 급등",
-   "source": "디지털투데이",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE15Tkh5MlZMUVV2ZV91ckZWWmdRbGhJa1Z5X1hvYTk2dnFQRjhPS0VjSFBOWmNnM2ZDNEt0YVR0ejQyNVlzdkFvV2g3eGFlb21ROG9wQjhGWVVxY3NnZzlCdTlhN3VqSFFBRzYyX0V3czlUeDg?oc=5",
-   "ts": 1798672111,
-   "time_kst": "12/31 08:08",
-   "query": "비트코인"
-  },
-  {
-   "title": "빗썸, 테더 마켓 신설…비트코인 등 10종 거래 지원",
-   "source": "뉴스후플러스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA2NVhnLWUyci0tdmpvRmE1ZXN3enMxaHJSLTRTN2g2Z3hqU3dhdmVQd2d1eGo4Z2hmLWFoU3EzMVZqNnRGNUJPc01nYlRZaHBwZ09Ud0piS2VORDRnUHl1UUN3UEI0N1RLcU5ScU9n?oc=5",
-   "ts": 1798671975,
-   "time_kst": "12/31 08:06",
-   "query": "비트코인"
-  },
-  {
-   "title": "빗썸, 내달 6일 테더마켓 개설…비트코인 등 10종 거래 지원",
-   "source": "한국경제",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sNGMwMFJhSUFXQlpVT0duMk0xSU5zbFh5SVlQeFl4Qkl1TEJFOUlXX0ZPUlU4SkNYbVZLVXJOYTFxNEJjVU5HcUliWUpZTjhQbHM1YWFvNHN3Zw?oc=5",
-   "ts": 1798671900,
-   "time_kst": "12/31 08:05",
-   "query": "비트코인"
+   "title": "2026년 비트마인: 610만 ETH, 63억 달러 손실, 스테이킹 전환",
+   "source": "Bitcoin News",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdUQyWTQ4Ulc3amNpNDZVVDdMaENBNVc3WjFnVUlNdkx0a1JlZDdjMUcwQmhPT0pkSFBjQmVrS05CRFRVNHNhcG00OE40bGMwcVZoNXltVTZzNEh5Z2xWcFNkdWRkbWd2OWlGTVpBOG4xak1ZMFRYbTZYVG9nbkJtV1JFeWN4dUJ4YXpKQzhKWkUzblhzc1RwdHA2VURfUFJSVFdIM09NeTRWUXJ2?oc=5",
+   "ts": 1798751459,
+   "time_kst": "01/01 06:10",
+   "query": "이더리움"
   }
  ],
  "errors": [],
@@ -152,12 +152,12 @@
  ],
  "disclaimer": "공개 온체인·거래소 데이터 기반 참고 지표이며 투자 권유가 아닙니다.",
  "summary_bullets": [
-  "BTC $49,766 (+3.58%, 24h) · ETH $1,586 (+3.21%, 24h)",
-  "김프 BTC +1.08%, ETH +1.06% — 국내 가격이 해외보다 높은 김치 프리미엄 구간",
-  "공포·탐욕 지수 10 · 극단적 공포 (전일 12)",
-  "하이퍼리퀴드 펀딩비 BTC +0.00125%/h · ETH +0.00125%/h",
-  "OKX 최근 청산 1000건(약 338분) $13.0M — 롱 $1.1M / 숏 $11.8M (숏 청산 우세)",
-  "헤드라인: 트럼프·푸틴 “우크라 평화협상”…비트코인 5만달러 임박 · [코인시황] 비트코인, 美 연준 매파 기조에도 반등…5만달러 근접"
+  "BTC $49,617 (-0.04%, 24h) · ETH $1,607 (+1.18%, 24h)",
+  "김프 BTC +1.47%, ETH +1.53% — 국내 가격이 해외보다 높은 김치 프리미엄 구간",
+  "공포·탐욕 지수 19 · 극단적 공포 (전일 10)",
+  "하이퍼리퀴드 펀딩비 BTC +0.00125%/h · ETH +0.00095%/h",
+  "OKX 최근 청산 1000건(약 356분) $11.5M — 롱 $8.7M / 숏 $2.8M (롱 청산 우세)",
+  "헤드라인: \"거래소가 채택할 블록체인이 최대 승자\"…이더리움 표준화 전망 수정 · 이더리움, 0x00 출금 자격 단계적 폐지 추진"
  ],
  "ai_summary": null,
  "ai_model": null
